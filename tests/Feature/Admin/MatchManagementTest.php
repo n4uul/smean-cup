@@ -85,6 +85,7 @@ class MatchManagementTest extends TestCase
         $admin = $this->createAdmin();
         $putra = $this->createTeam('Putra Team', 'putra');
         $putri = $this->createTeam('Putri Team', 'putri');
+        $junior = $this->createTeam('Junior Team', 'putra_junior');
 
         $this->actingAs($admin)
             ->from(route('admin.matches.index'))
@@ -97,7 +98,41 @@ class MatchManagementTest extends TestCase
             ])
             ->assertSessionHasErrors('team_away_id');
 
+        $this->actingAs($admin)
+            ->from(route('admin.matches.index'))
+            ->post(route('admin.matches.store'), [
+                'team_home_id' => $putra->id,
+                'team_away_id' => $junior->id,
+                'waktu_tanding' => '2026-12-01T11:00',
+                'lapangan' => 'Lapangan Utama',
+                'babak' => 'Penyisihan',
+            ])
+            ->assertSessionHasErrors('team_away_id');
+
         $this->assertDatabaseCount('matches', 0);
+    }
+
+    public function test_admin_can_schedule_a_match_between_putra_junior_teams(): void
+    {
+        $admin = $this->createAdmin();
+        $home = $this->createTeam('Junior A', 'putra_junior');
+        $away = $this->createTeam('Junior B', 'putra_junior');
+
+        $this->actingAs($admin)
+            ->post(route('admin.matches.store'), [
+                'team_home_id' => $home->id,
+                'team_away_id' => $away->id,
+                'waktu_tanding' => '2026-03-10T09:30',
+                'lapangan' => 'Lapangan Utama',
+                'babak' => 'Penyisihan',
+            ])
+            ->assertRedirect()
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('matches', [
+            'team_home_id' => $home->id,
+            'team_away_id' => $away->id,
+        ]);
     }
 
     public function test_admin_can_schedule_a_match_between_putri_teams(): void

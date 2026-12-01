@@ -39,7 +39,7 @@
         </div>
     </form>
 
-    <p class="mt-6 border-t border-[#547158] pt-5 text-center text-sm text-gray-200">
+    <p class="mt-6 border-t border-[#547158] pt-5 text-center text-sm text-gray-200 dark:border-emerald-900/40">
         Sudah memiliki akun?
         <a href="{{ route('login') }}" class="font-semibold text-garuda-gold underline-offset-4 hover:underline">Masuk di sini</a>
     </p>

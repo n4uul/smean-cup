@@ -9,7 +9,13 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Team extends Model
 {
     public const KATEGORI_PUTRA = 'putra';
+    public const KATEGORI_PUTRA_JUNIOR = 'putra_junior';
     public const KATEGORI_PUTRI = 'putri';
+    public const KATEGORI_LIST = [
+        self::KATEGORI_PUTRA => 'Putra Campuran',
+        self::KATEGORI_PUTRA_JUNIOR => 'Putra Junior (Kls 7)',
+        self::KATEGORI_PUTRI => 'Putri',
+    ];
     public const MAX_PLAYERS = 14;
 
     protected $fillable = [
@@ -33,7 +39,7 @@ class Team extends Model
 
     public function getKategoriLabelAttribute(): string
     {
-        return $this->kategori === self::KATEGORI_PUTRI ? 'Putri' : 'Putra';
+        return self::KATEGORI_LIST[$this->kategori] ?? 'Putra Campuran';
     }
 
     public function user(): BelongsTo

@@ -46,8 +46,10 @@ class LiveScoreTest extends TestCase
             ->assertOk()
             ->assertSee('Jadwal & Live Score')
             ->assertSee('Semua')
-            ->assertSee('Putra')
+            ->assertSee('Putra Campuran')
+            ->assertSee('Putra Junior')
             ->assertSee('Putri')
+            ->assertSee('Top Scorer')
             ->assertSee('matches-container')
             ->assertSee('/api/live-scores')
             ->assertSee('voteHype')
@@ -59,6 +61,7 @@ class LiveScoreTest extends TestCase
     {
         $match = $this->createMatch('upcoming');
         $this->createTeam('Putri United', 'approved', 'putri');
+        $this->createTeam('Junior United', 'approved', 'putra_junior');
         $this->createTeam('Pending Team', 'pending');
 
         $this->get('/')
@@ -66,8 +69,11 @@ class LiveScoreTest extends TestCase
             ->assertSee('Home Team')
             ->assertSee('Away Team')
             ->assertSee('Putri United')
-            ->assertSee('Putra')
+            ->assertSee('Junior United')
+            ->assertSee('Putra Campuran')
+            ->assertSee('Putra Junior')
             ->assertSee('Putri')
+            ->assertSee('Top Scorer')
             ->assertSee('10 Mar 2026 · 08:30 WIB')
             ->assertSee($match->babak)
             ->assertDontSee('Pending Team');

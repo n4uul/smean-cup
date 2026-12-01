@@ -18,25 +18,25 @@
         @keydown.escape.window="closeDeleteModal()"
         class="mx-auto max-w-7xl space-y-8 px-4 py-12 sm:px-6 lg:px-8"
     >
-        <header class="flex flex-col justify-between gap-6 border-b border-gray-200 pb-6 lg:flex-row lg:items-end">
+        <header class="flex flex-col justify-between gap-6 border-b border-gray-200 pb-6 dark:border-emerald-900/40 lg:flex-row lg:items-end">
             <div>
-                <p class="font-heading text-xs font-bold uppercase tracking-widest text-garuda-pitch">SMEAN Cup 2026</p>
-                <h1 class="mt-2 font-display text-4xl uppercase tracking-wide text-garuda-obsidian sm:text-5xl">
+                <p class="font-heading text-xs font-bold uppercase tracking-widest text-garuda-pitch dark:text-garuda-mint">SMEAN Cup 2026</p>
+                <h1 class="mt-2 font-display text-4xl uppercase tracking-wide text-garuda-obsidian dark:text-gray-100 sm:text-5xl">
                     Jadwal &amp; Live Score
                 </h1>
-                <p class="mt-2 text-sm text-gray-600">Buat jadwal dan perbarui skor pertandingan.</p>
+                <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Buat jadwal dan perbarui skor pertandingan.</p>
             </div>
             @include('admin.partials.navigation')
         </header>
 
         @if (session('success'))
-            <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 font-sans text-sm text-emerald-800" role="status">
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4 font-sans text-sm text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-950/60 dark:text-emerald-300" role="status">
                 {{ session('success') }}
             </div>
         @endif
 
         @if ($errors->any())
-            <div class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800" role="alert">
+            <div class="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-500/40 dark:bg-red-950/60 dark:text-red-300" role="alert">
                 <ul class="list-inside list-disc">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
@@ -102,54 +102,55 @@
                     }
                 }
             }"
-            class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8"
+            class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-emerald-900/40 dark:bg-[#141A16] sm:p-8"
         >
-            <h2 class="mb-2 font-heading text-xl font-bold uppercase tracking-wide text-garuda-obsidian">Tambah Jadwal Pertandingan</h2>
-            <p class="mb-6 text-sm text-gray-600">Hanya tim yang sudah disetujui dan berada pada kategori yang sama (Putra vs Putra atau Putri vs Putri) yang dapat dijadwalkan.</p>
+            <h2 class="mb-2 font-heading text-xl font-bold uppercase tracking-wide text-garuda-obsidian dark:text-gray-100">Tambah Jadwal Pertandingan</h2>
+            <p class="mb-6 text-sm text-gray-600 dark:text-gray-400">Hanya tim yang sudah disetujui dan berada pada kategori yang sama (Putra Campuran, Putra Junior Kls 7, atau Putri) yang dapat dijadwalkan.</p>
 
             <form action="{{ route('admin.matches.store') }}" method="POST" class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
                 @csrf
                 <div>
-                    <label for="match_category" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-700">Filter Kategori Pertandingan</label>
-                    <select id="match_category" name="match_category" x-model="selectedCategory" @change="onCategoryChange()" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-garuda-obsidian focus:border-garuda-pitch focus:outline-none">
+                    <label for="match_category" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300">Filter Kategori Pertandingan</label>
+                    <select id="match_category" name="match_category" x-model="selectedCategory" @change="onCategoryChange()" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#0e1310] dark:text-gray-100 dark:focus:border-garuda-mint">
                         <option value="">Semua Kategori (Otomatis Sesuai Tim)</option>
-                        <option value="putra">Putra</option>
+                        <option value="putra">Putra Campuran</option>
+                        <option value="putra_junior">Putra Junior (Kls 7)</option>
                         <option value="putri">Putri</option>
                     </select>
                 </div>
                 <div>
-                    <label for="team_home_id" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-700">Tim Kandang (Home)</label>
-                    <select id="team_home_id" name="team_home_id" x-model="homeId" @change="onTeamChange('home')" required class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-garuda-obsidian focus:border-garuda-pitch focus:outline-none">
+                    <label for="team_home_id" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300">Tim Kandang (Home)</label>
+                    <select id="team_home_id" name="team_home_id" x-model="homeId" @change="onTeamChange('home')" required class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#0e1310] dark:text-gray-100 dark:focus:border-garuda-mint">
                         <option value="">Pilih Tim Home</option>
                         <template x-for="team in homeTeams" :key="team.id">
-                            <option :value="team.id" :selected="homeId === team.id" x-text="`${team.nama_tim} (${team.asal_sekolah}) — ${team.kategori === 'putri' ? 'Putri' : 'Putra'}`"></option>
+                            <option :value="team.id" :selected="homeId === team.id" x-text="`${team.nama_tim} (${team.asal_sekolah}) — ${team.kategori === 'putri' ? 'Putri' : (team.kategori === 'putra_junior' ? 'Putra Junior (Kls 7)' : 'Putra Campuran')}`"></option>
                         </template>
                     </select>
                     @error('team_home_id') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                 </div>
                 <div>
-                    <label for="team_away_id" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-700">Tim Tandang (Away)</label>
-                    <select id="team_away_id" name="team_away_id" x-model="awayId" @change="onTeamChange('away')" required class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-garuda-obsidian focus:border-garuda-pitch focus:outline-none">
+                    <label for="team_away_id" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300">Tim Tandang (Away)</label>
+                    <select id="team_away_id" name="team_away_id" x-model="awayId" @change="onTeamChange('away')" required class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#0e1310] dark:text-gray-100 dark:focus:border-garuda-mint">
                         <option value="">Pilih Tim Away</option>
                         <template x-for="team in awayTeams" :key="team.id">
-                            <option :value="team.id" :selected="awayId === team.id" x-text="`${team.nama_tim} (${team.asal_sekolah}) — ${team.kategori === 'putri' ? 'Putri' : 'Putra'}`"></option>
+                            <option :value="team.id" :selected="awayId === team.id" x-text="`${team.nama_tim} (${team.asal_sekolah}) — ${team.kategori === 'putri' ? 'Putri' : (team.kategori === 'putra_junior' ? 'Putra Junior (Kls 7)' : 'Putra Campuran')}`"></option>
                         </template>
                     </select>
                     @error('team_away_id') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                 </div>
                 <div>
-                    <label for="waktu_tanding" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-700">Waktu Tanding</label>
-                    <input id="waktu_tanding" type="datetime-local" name="waktu_tanding" value="{{ old('waktu_tanding') }}" required class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-garuda-obsidian focus:border-garuda-pitch focus:outline-none">
+                    <label for="waktu_tanding" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300">Waktu Tanding</label>
+                    <input id="waktu_tanding" type="datetime-local" name="waktu_tanding" value="{{ old('waktu_tanding') }}" required class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#0e1310] dark:text-gray-100 dark:focus:border-garuda-mint dark:[color-scheme:dark]">
                     @error('waktu_tanding') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                 </div>
                 <div>
-                    <label for="lapangan" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-700">Lapangan</label>
-                    <input id="lapangan" type="text" name="lapangan" value="{{ old('lapangan') }}" maxlength="255" placeholder="Contoh: Dome Garuda Hitam" required class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-garuda-obsidian focus:border-garuda-pitch focus:outline-none">
+                    <label for="lapangan" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300">Lapangan</label>
+                    <input id="lapangan" type="text" name="lapangan" value="{{ old('lapangan') }}" maxlength="255" placeholder="Contoh: Dome Garuda Hitam" required class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#0e1310] dark:text-gray-100 dark:placeholder:text-gray-500 dark:focus:border-garuda-mint">
                     @error('lapangan') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                 </div>
                 <div>
-                    <label for="babak" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-700">Babak</label>
-                    <input id="babak" type="text" name="babak" value="{{ old('babak') }}" maxlength="255" placeholder="Contoh: Penyisihan Grup A" required class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-garuda-obsidian focus:border-garuda-pitch focus:outline-none">
+                    <label for="babak" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300">Babak</label>
+                    <input id="babak" type="text" name="babak" value="{{ old('babak') }}" maxlength="255" placeholder="Contoh: Penyisihan Grup A" required class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#0e1310] dark:text-gray-100 dark:placeholder:text-gray-500 dark:focus:border-garuda-mint">
                     @error('babak') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                 </div>
                 <div class="flex items-end md:col-span-2 lg:col-span-3 lg:justify-end">
@@ -160,16 +161,16 @@
             </form>
         </section>
 
-        <section class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+        <section class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-emerald-900/40 dark:bg-[#141A16] sm:p-8">
             <div class="mb-5">
-                <h2 class="font-heading text-xl font-bold uppercase tracking-wide text-garuda-obsidian">Kontrol Live Score Pertandingan</h2>
-                <p class="mt-1 text-sm text-gray-600">Gunakan tombol +/− untuk menyimpan perubahan skor tanpa memuat ulang halaman.</p>
+                <h2 class="font-heading text-xl font-bold uppercase tracking-wide text-garuda-obsidian dark:text-gray-100">Kontrol Live Score Pertandingan</h2>
+                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Gunakan tombol +/− untuk menyimpan perubahan skor tanpa memuat ulang halaman.</p>
             </div>
 
             <div class="overflow-x-auto">
                 <table class="w-full border-collapse text-left font-sans text-sm">
                     <thead>
-                        <tr class="border-b border-gray-200 font-heading text-xs uppercase text-gray-500">
+                        <tr class="border-b border-gray-200 font-heading text-xs uppercase text-gray-500 dark:border-emerald-900/40 dark:text-gray-400">
                             <th scope="col" class="px-4 py-3">Jadwal &amp; Lapangan</th>
                             <th scope="col" class="px-4 py-3">Tim Bertanding</th>
                             <th scope="col" class="px-4 py-3 text-center">Skor (Home : Away)</th>
@@ -177,7 +178,7 @@
                             <th scope="col" class="px-4 py-3 text-center">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100">
+                    <tbody class="divide-y divide-gray-100 dark:divide-emerald-900/30">
                         @if ($matches->isEmpty())
                             <tr>
                                 <td colspan="5" class="px-4 py-8 text-center text-gray-400">Belum ada jadwal pertandingan yang dibuat.</td>
@@ -254,15 +255,15 @@
                                     }
                                 }
                             }"
-                            class="divide-y divide-gray-100 border-b border-gray-200"
+                            class="divide-y divide-gray-100 border-b border-gray-200 dark:divide-emerald-900/30 dark:border-emerald-900/40"
                             data-match-row
                         >
-                            <tr class="transition hover:bg-gray-50">
+                            <tr class="transition hover:bg-gray-50 dark:hover:bg-emerald-950/30">
                                 <td class="px-4 py-4">
-                                    <span class="block font-semibold text-garuda-obsidian">{{ $match->waktu_tanding_formatted }}</span>
+                                    <span class="block font-semibold text-garuda-obsidian dark:text-gray-100">{{ $match->waktu_tanding_formatted }}</span>
                                     <span class="text-xs text-gray-400">{{ $match->lapangan }} ({{ $match->babak }})</span>
                                 </td>
-                                <td class="px-4 py-4 font-heading text-garuda-obsidian">
+                                <td class="px-4 py-4 font-heading text-garuda-obsidian dark:text-gray-100">
                                     <div class="flex flex-wrap items-center gap-2">
                                         <span>{{ $match->homeTeam->nama_tim }} vs {{ $match->awayTeam->nama_tim }}</span>
                                         <x-category-badge :kategori="$match->kategori" />
@@ -276,23 +277,23 @@
                                     <div class="flex flex-col items-center gap-2">
                                         <div class="inline-flex items-center gap-2">
                                             <div class="inline-flex items-center gap-1">
-                                                <button type="button" data-score-url="{{ route('admin.matches.updateScore', $match) }}" data-score-side="home" data-score-action="decrement" aria-label="Kurangi skor {{ $match->homeTeam->nama_tim }}" class="rounded-md border border-gray-300 px-2 py-1 font-bold text-garuda-obsidian transition hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-garuda-pitch disabled:opacity-50">-</button>
-                                                <input form="match-update-{{ $match->id }}" data-score-field="home" type="number" name="skor_home" value="{{ $match->skor_home }}" min="0" required aria-label="Skor {{ $match->homeTeam->nama_tim }}" class="w-14 rounded-lg border border-gray-300 bg-white py-1 text-center font-display text-lg text-garuda-obsidian focus:border-garuda-pitch focus:outline-none">
+                                                <button type="button" data-score-url="{{ route('admin.matches.updateScore', $match) }}" data-score-side="home" data-score-action="decrement" aria-label="Kurangi skor {{ $match->homeTeam->nama_tim }}" class="rounded-md border border-gray-300 px-2 py-1 font-bold text-garuda-obsidian transition hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-garuda-pitch disabled:opacity-50 dark:border-emerald-900/50 dark:bg-[#0e1310] dark:text-gray-100 dark:hover:bg-emerald-950/60">-</button>
+                                                <input form="match-update-{{ $match->id }}" data-score-field="home" type="number" name="skor_home" value="{{ $match->skor_home }}" min="0" required aria-label="Skor {{ $match->homeTeam->nama_tim }}" class="w-14 rounded-lg border border-gray-300 bg-white py-1 text-center font-display text-lg text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#0e1310] dark:text-gray-100 dark:focus:border-garuda-mint">
                                                 <button type="button" data-score-url="{{ route('admin.matches.updateScore', $match) }}" data-score-side="home" data-score-action="increment" aria-label="Tambah skor {{ $match->homeTeam->nama_tim }}" class="rounded-md bg-garuda-mint px-2 py-1 font-bold text-garuda-obsidian transition hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-garuda-pitch disabled:opacity-50">+</button>
                                             </div>
                                             <span class="font-bold text-gray-400">:</span>
                                             <div class="inline-flex items-center gap-1">
-                                                <button type="button" data-score-url="{{ route('admin.matches.updateScore', $match) }}" data-score-side="away" data-score-action="decrement" aria-label="Kurangi skor {{ $match->awayTeam->nama_tim }}" class="rounded-md border border-gray-300 px-2 py-1 font-bold text-garuda-obsidian transition hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-garuda-pitch disabled:opacity-50">-</button>
-                                                <input form="match-update-{{ $match->id }}" data-score-field="away" type="number" name="skor_away" value="{{ $match->skor_away }}" min="0" required aria-label="Skor {{ $match->awayTeam->nama_tim }}" class="w-14 rounded-lg border border-gray-300 bg-white py-1 text-center font-display text-lg text-garuda-obsidian focus:border-garuda-pitch focus:outline-none">
+                                                <button type="button" data-score-url="{{ route('admin.matches.updateScore', $match) }}" data-score-side="away" data-score-action="decrement" aria-label="Kurangi skor {{ $match->awayTeam->nama_tim }}" class="rounded-md border border-gray-300 px-2 py-1 font-bold text-garuda-obsidian transition hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-garuda-pitch disabled:opacity-50 dark:border-emerald-900/50 dark:bg-[#0e1310] dark:text-gray-100 dark:hover:bg-emerald-950/60">-</button>
+                                                <input form="match-update-{{ $match->id }}" data-score-field="away" type="number" name="skor_away" value="{{ $match->skor_away }}" min="0" required aria-label="Skor {{ $match->awayTeam->nama_tim }}" class="w-14 rounded-lg border border-gray-300 bg-white py-1 text-center font-display text-lg text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#0e1310] dark:text-gray-100 dark:focus:border-garuda-mint">
                                                 <button type="button" data-score-url="{{ route('admin.matches.updateScore', $match) }}" data-score-side="away" data-score-action="increment" aria-label="Tambah skor {{ $match->awayTeam->nama_tim }}" class="rounded-md bg-garuda-mint px-2 py-1 font-bold text-garuda-obsidian transition hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-garuda-pitch disabled:opacity-50">+</button>
                                             </div>
                                         </div>
-                                        <span class="min-h-4 text-xs text-gray-500" data-score-feedback role="status" aria-live="polite"></span>
+                                        <span class="min-h-4 text-xs text-gray-500 dark:text-gray-400" data-score-feedback role="status" aria-live="polite"></span>
                                     </div>
                                 </td>
                                 <td class="px-4 py-4">
                                     <label for="status-match-{{ $match->id }}" class="sr-only">Status {{ $match->homeTeam->nama_tim }} vs {{ $match->awayTeam->nama_tim }}</label>
-                                    <select id="status-match-{{ $match->id }}" form="match-update-{{ $match->id }}" name="status_match" class="rounded-lg border border-gray-300 bg-white px-2 py-2 text-xs text-garuda-obsidian focus:border-garuda-pitch focus:outline-none">
+                                    <select id="status-match-{{ $match->id }}" form="match-update-{{ $match->id }}" name="status_match" class="rounded-lg border border-gray-300 bg-white px-2 py-2 text-xs text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#0e1310] dark:text-gray-100 dark:focus:border-garuda-mint">
                                         <option value="upcoming" @selected($match->status_match === 'upcoming')>Akan Datang</option>
                                         <option value="live" @selected($match->status_match === 'live')>Live</option>
                                         <option value="finished" @selected($match->status_match === 'finished')>FT (Selesai)</option>
@@ -300,22 +301,26 @@
                                 </td>
                                 <td class="px-4 py-4 text-center">
                                     <div class="flex flex-wrap items-center justify-center gap-2">
-                                        <button form="match-update-{{ $match->id }}" type="submit" class="rounded-lg border border-garuda-gold bg-white px-4 py-2 font-heading text-xs font-bold uppercase text-garuda-obsidian transition hover:bg-amber-50">
+                                        <button form="match-update-{{ $match->id }}" type="submit" class="rounded-lg border border-garuda-gold bg-white px-4 py-2 font-heading text-xs font-bold uppercase text-garuda-obsidian transition hover:bg-amber-50 dark:bg-[#0e1310] dark:text-garuda-gold dark:hover:bg-amber-950/40">
                                             Simpan
                                         </button>
                                         <button
                                             type="button"
                                             @click="showGoalPanel = !showGoalPanel"
                                             :aria-expanded="showGoalPanel.toString()"
-                                            class="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 font-heading text-xs font-bold uppercase text-garuda-pitch transition hover:bg-garuda-mint hover:text-garuda-obsidian"
+                                            class="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 font-heading text-xs font-bold uppercase text-garuda-pitch transition hover:bg-garuda-mint hover:text-garuda-obsidian dark:border-emerald-500/30 dark:bg-emerald-950/60 dark:text-garuda-mint dark:hover:bg-garuda-mint dark:hover:text-garuda-obsidian"
                                             title="Catat pencetak gol"
                                         >
-                                            ⚽ Gol
+                                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false">
+                                                <circle cx="12" cy="12" r="9" />
+                                                <path d="m12 7 3 2.2-1.1 3.5h-3.8L9 9.2 12 7Zm-5.3 1.1 2.1.7M17.3 8.1l-2.1.7M8.2 16.4l1.3-3.7m6.3 3.7-1.3-3.7M9 19l.5-2.3m5 0L15 19" />
+                                            </svg>
+                                            <span>Gol</span>
                                         </button>
                                         <button
                                             type="button"
                                             @click="openDeleteModal('{{ route('admin.matches.destroy', $match) }}', '{{ addslashes($match->homeTeam->nama_tim) }} vs {{ addslashes($match->awayTeam->nama_tim) }} ({{ addslashes($match->lapangan) }})')"
-                                            class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 font-heading text-xs font-bold uppercase text-red-600 transition hover:bg-red-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
+                                            class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 font-heading text-xs font-bold uppercase text-red-600 transition hover:bg-red-600 hover:text-white focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:border-red-500/40 dark:bg-red-950/50 dark:text-red-300 dark:hover:bg-red-600 dark:hover:text-white"
                                             title="Hapus jadwal laga"
                                         >
                                             Hapus
@@ -323,13 +328,17 @@
                                     </div>
                                 </td>
                             </tr>
-                            <tr x-show="showGoalPanel" x-cloak class="bg-emerald-50/40">
+                            <tr x-show="showGoalPanel" x-cloak class="bg-emerald-50/40 dark:bg-[#0e1310]/80">
                                 <td colspan="5" class="px-4 py-3">
                                     <form action="{{ route('admin.matches.recordGoal', $match) }}" method="POST" @submit.prevent="submitGoal($event)" class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                                         @csrf
                                         <div class="flex flex-wrap items-center gap-3">
-                                            <span class="inline-flex items-center gap-1.5 font-heading text-xs font-bold uppercase tracking-wider text-garuda-pitch">
-                                                ⚽ Catat Pencetak Gol
+                                            <span class="inline-flex items-center gap-1.5 font-heading text-xs font-bold uppercase tracking-wider text-garuda-pitch dark:text-garuda-mint">
+                                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false">
+                                                    <circle cx="12" cy="12" r="9" />
+                                                    <path d="m12 7 3 2.2-1.1 3.5h-3.8L9 9.2 12 7Zm-5.3 1.1 2.1.7M17.3 8.1l-2.1.7M8.2 16.4l1.3-3.7m6.3 3.7-1.3-3.7M9 19l.5-2.3m5 0L15 19" />
+                                                </svg>
+                                                Catat Pencetak Gol
                                             </span>
                                             <div>
                                                 <label for="goal-side-{{ $match->id }}" class="sr-only">Pilih Tim Pencetak Gol</label>
@@ -338,7 +347,7 @@
                                                     name="team_side"
                                                     x-model="teamSide"
                                                     @change="onSideChange()"
-                                                    class="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-garuda-obsidian focus:border-garuda-pitch focus:outline-none"
+                                                    class="rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#141A16] dark:text-gray-100 dark:focus:border-garuda-mint"
                                                 >
                                                     <option value="home">Home — {{ $match->homeTeam->nama_tim }}</option>
                                                     <option value="away">Away — {{ $match->awayTeam->nama_tim }}</option>
@@ -351,7 +360,7 @@
                                                     name="player_id"
                                                     x-model="playerId"
                                                     required
-                                                    class="min-w-[220px] rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-garuda-obsidian focus:border-garuda-pitch focus:outline-none"
+                                                    class="min-w-[220px] rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-xs font-medium text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#141A16] dark:text-gray-100 dark:focus:border-garuda-mint"
                                                 >
                                                     <option value="">Pilih Pemain Pencetak Gol</option>
                                                     <template x-for="player in availablePlayers" :key="player.id">
@@ -359,21 +368,21 @@
                                                     </template>
                                                 </select>
                                             </div>
-                                            <label class="inline-flex items-center gap-1.5 text-xs text-gray-700">
-                                                <input type="checkbox" name="increment_score" value="1" checked class="rounded border-gray-300 text-garuda-pitch focus:ring-garuda-pitch">
+                                            <label class="inline-flex items-center gap-1.5 text-xs text-gray-700 dark:text-gray-300">
+                                                <input type="checkbox" name="increment_score" value="1" checked class="rounded border-gray-300 text-garuda-pitch focus:ring-garuda-pitch dark:border-emerald-900/50 dark:bg-[#141A16]">
                                                 <span>+1 Skor Tim</span>
                                             </label>
                                             <button
                                                 type="submit"
                                                 :disabled="goalPending || !playerId"
-                                                class="rounded-lg bg-garuda-obsidian px-4 py-1.5 font-heading text-xs font-bold uppercase tracking-wider text-garuda-gold transition hover:bg-garuda-pitch hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                                                class="rounded-lg bg-garuda-obsidian px-4 py-1.5 font-heading text-xs font-bold uppercase tracking-wider text-garuda-gold transition hover:bg-garuda-pitch hover:text-white disabled:cursor-not-allowed disabled:opacity-50 dark:bg-garuda-mint dark:text-garuda-obsidian dark:hover:bg-emerald-400"
                                             >
                                                 Tambah Gol
                                             </button>
                                         </div>
                                         <div class="flex items-center gap-2 text-xs">
-                                            <span x-show="availablePlayers.length === 0" class="text-amber-700">Belum ada pemain di roster tim ini.</span>
-                                            <span x-show="goalFeedback" x-text="goalFeedback" role="status" aria-live="polite" class="font-medium text-garuda-pitch"></span>
+                                            <span x-show="availablePlayers.length === 0" class="text-amber-700 dark:text-amber-300">Belum ada pemain di roster tim ini.</span>
+                                            <span x-show="goalFeedback" x-text="goalFeedback" role="status" aria-live="polite" class="font-medium text-garuda-pitch dark:text-garuda-mint"></span>
                                         </div>
                                     </form>
                                 </td>
@@ -408,20 +417,20 @@
                 x-transition:leave-start="opacity-100 scale-100 translate-y-0"
                 x-transition:leave-end="opacity-0 scale-95 translate-y-2"
                 @click.outside="closeDeleteModal()"
-                class="relative w-full max-w-md overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl"
+                class="relative w-full max-w-md overflow-hidden rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl dark:border-emerald-900/50 dark:bg-[#141A16]"
             >
                 <div class="flex items-start gap-4">
-                    <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-red-100 text-red-600">
+                    <div class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-red-100 text-red-600 dark:bg-red-950/70 dark:text-red-400">
                         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                         </svg>
                     </div>
                     <div class="flex-1">
-                        <h3 id="modal-match-title" class="font-heading text-lg font-bold uppercase tracking-wide text-garuda-obsidian">
+                        <h3 id="modal-match-title" class="font-heading text-lg font-bold uppercase tracking-wide text-garuda-obsidian dark:text-gray-100">
                             Hapus Jadwal Pertandingan
                         </h3>
-                        <p class="mt-2 text-sm leading-relaxed text-gray-600">
-                            Apakah Anda yakin ingin menghapus jadwal <span class="font-bold text-garuda-obsidian" x-text="matchTitle"></span>? Tindakan ini tidak dapat dibatalkan.
+                        <p class="mt-2 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+                            Apakah Anda yakin ingin menghapus jadwal <span class="font-bold text-garuda-obsidian dark:text-gray-100" x-text="matchTitle"></span>? Tindakan ini tidak dapat dibatalkan.
                         </p>
                     </div>
                 </div>
@@ -430,7 +439,7 @@
                     <button
                         type="button"
                         @click="closeDeleteModal()"
-                        class="w-full sm:w-auto rounded-xl border border-gray-300 bg-white px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-wider text-gray-700 transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-300"
+                        class="w-full sm:w-auto rounded-xl border border-gray-300 bg-white px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-wider text-gray-700 transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-300 dark:border-emerald-900/50 dark:bg-[#0e1310] dark:text-gray-300 dark:hover:bg-emerald-950/60"
                     >
                         Batal
                     </button>

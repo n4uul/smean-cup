@@ -44,7 +44,7 @@ class TeamController extends Controller
 
         $validated = $request->validate([
             'nama_tim' => 'required|string|max:255',
-            'kategori' => ['required', 'string', Rule::in([Team::KATEGORI_PUTRA, Team::KATEGORI_PUTRI])],
+            'kategori' => ['required', 'string', Rule::in(array_keys(Team::KATEGORI_LIST))],
             'jumlah_tim' => 'required|integer|between:1,5',
             'asal_sekolah' => 'required|string|max:255',
             'nama_pelatih' => 'required|string|max:255',

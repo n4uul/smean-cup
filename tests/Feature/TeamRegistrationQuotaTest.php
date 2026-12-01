@@ -203,6 +203,15 @@ class TeamRegistrationQuotaTest extends TestCase
             'nama_tim' => 'Garut Putri B',
             'kategori' => 'putri',
         ]);
+
+        $this->registerTeam('Garut Junior', 'SMPN 4 Garut', 1, 'putra_junior')
+            ->assertRedirect(route('dashboard'))
+            ->assertSessionHasNoErrors();
+
+        $this->assertDatabaseHas('teams', [
+            'nama_tim' => 'Garut Junior',
+            'kategori' => 'putra_junior',
+        ]);
     }
 
     public function test_registration_rejects_invalid_kategori(): void

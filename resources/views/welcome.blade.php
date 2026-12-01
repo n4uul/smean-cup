@@ -49,7 +49,10 @@
                 <div class="relative z-10 space-y-6 pb-4 text-center lg:col-span-7 lg:pb-14 lg:text-left">
                     <!-- Top Pill Badge (ITB-style Date & Category) -->
                     <div class="inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-white/10 px-4 py-2 backdrop-blur-md">
-                        <span class="text-sm">📅</span>
+                        <svg class="h-4 w-4 text-[#FACC15]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
+                            <rect x="3" y="5" width="18" height="16" rx="2" />
+                            <path d="M16 3v4M8 3v4M3 10h18" />
+                        </svg>
                         <span class="font-heading text-xs font-bold uppercase tracking-wider text-[#FACC15]">
                             2026 Series · SMP/MTs Sederajat Se-Jawa Barat
                         </span>
@@ -80,7 +83,9 @@
                                 class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FACC15] px-8 py-3.5 font-heading text-xs font-extrabold uppercase tracking-wider text-[#061b0d] shadow-lg shadow-[#EAB308]/30 transition-all hover:bg-yellow-300 hover:shadow-xl hover:shadow-[#FACC15]/40 sm:w-auto"
                             >
                                 <span>Daftar Tim Sekarang</span>
-                                <span class="text-base font-bold leading-none">↗</span>
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                                    <path d="M7 17 17 7M7 7h10v10" />
+                                </svg>
                             </a>
                         @else
                             <a
@@ -88,7 +93,9 @@
                                 class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FACC15] px-8 py-3.5 font-heading text-xs font-extrabold uppercase tracking-wider text-[#061b0d] shadow-lg shadow-[#EAB308]/30 transition-all hover:bg-yellow-300 hover:shadow-xl hover:shadow-[#FACC15]/40 sm:w-auto"
                             >
                                 <span>Dashboard Tim</span>
-                                <span class="text-base font-bold leading-none">↗</span>
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                                    <path d="M7 17 17 7M7 7h10v10" />
+                                </svg>
                             </a>
                         @endguest
 
@@ -97,7 +104,9 @@
                             class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/50 bg-white/10 px-8 py-3.5 font-heading text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm transition-all hover:bg-white hover:text-[#061b0d] sm:w-auto"
                         >
                             <span>Jadwal &amp; Live Score</span>
-                            <span class="text-base font-bold leading-none">↗</span>
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                                <path d="M7 17 17 7M7 7h10v10" />
+                            </svg>
                         </a>
                     </div>
 
@@ -133,10 +142,12 @@
             @php
                 $matchCategoryCounts = [
                     'putra' => $matches->filter(fn ($m) => ($m->homeTeam?->kategori ?? 'putra') === 'putra')->count(),
+                    'putra_junior' => $matches->filter(fn ($m) => ($m->homeTeam?->kategori ?? 'putra') === 'putra_junior')->count(),
                     'putri' => $matches->filter(fn ($m) => ($m->homeTeam?->kategori ?? 'putra') === 'putri')->count(),
                 ];
                 $teamCategoryCounts = [
                     'putra' => $teams->where('kategori', 'putra')->count(),
+                    'putra_junior' => $teams->where('kategori', 'putra_junior')->count(),
                     'putri' => $teams->where('kategori', 'putri')->count(),
                 ];
             @endphp
@@ -144,20 +155,20 @@
             <section
                 id="matches"
                 x-data="{ category: 'all', counts: @js($matchCategoryCounts) }"
-                class="scroll-mt-24 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8"
+                class="scroll-mt-24 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-emerald-900/40 dark:bg-[#141A16] sm:p-8"
             >
                 <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                     <div>
-                        <p class="font-heading text-xs font-semibold uppercase tracking-widest text-garuda-pitch">Match Center</p>
-                        <h2 class="mt-1 font-display text-3xl uppercase text-garuda-obsidian sm:text-4xl">Jadwal &amp; Live Score</h2>
+                        <p class="font-heading text-xs font-semibold uppercase tracking-widest text-garuda-pitch dark:text-garuda-mint">Match Center</p>
+                        <h2 class="mt-1 font-display text-3xl uppercase text-garuda-obsidian dark:text-gray-100 sm:text-4xl">Jadwal &amp; Live Score</h2>
                     </div>
                     <div class="flex flex-wrap items-center gap-3">
-                        <div class="inline-flex rounded-xl border border-gray-200 bg-gray-50 p-1" role="group" aria-label="Filter kategori jadwal pertandingan">
+                        <div class="inline-flex flex-wrap rounded-xl border border-gray-200 bg-gray-50 p-1 dark:border-emerald-900/40 dark:bg-[#0e1310]" role="group" aria-label="Filter kategori jadwal pertandingan">
                             <button
                                 type="button"
                                 @click="category = 'all'"
                                 :aria-pressed="(category === 'all').toString()"
-                                :class="category === 'all' ? 'bg-garuda-obsidian text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian'"
+                                :class="category === 'all' ? 'bg-garuda-obsidian text-white shadow-sm dark:bg-garuda-mint dark:text-garuda-obsidian' : 'text-gray-600 hover:text-garuda-obsidian dark:text-gray-400 dark:hover:text-gray-100'"
                                 class="rounded-lg px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wide transition"
                             >
                                 Semua
@@ -166,22 +177,31 @@
                                 type="button"
                                 @click="category = 'putra'"
                                 :aria-pressed="(category === 'putra').toString()"
-                                :class="category === 'putra' ? 'bg-sky-600 text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian'"
+                                :class="category === 'putra' ? 'bg-sky-600 text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian dark:text-gray-400 dark:hover:text-gray-100'"
                                 class="rounded-lg px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wide transition"
                             >
-                                Putra
+                                Putra Campuran
+                            </button>
+                            <button
+                                type="button"
+                                @click="category = 'putra_junior'"
+                                :aria-pressed="(category === 'putra_junior').toString()"
+                                :class="category === 'putra_junior' ? 'bg-amber-600 text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian dark:text-gray-400 dark:hover:text-gray-100'"
+                                class="rounded-lg px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wide transition"
+                            >
+                                Putra Junior
                             </button>
                             <button
                                 type="button"
                                 @click="category = 'putri'"
                                 :aria-pressed="(category === 'putri').toString()"
-                                :class="category === 'putri' ? 'bg-rose-600 text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian'"
+                                :class="category === 'putri' ? 'bg-rose-600 text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian dark:text-gray-400 dark:hover:text-gray-100'"
                                 class="rounded-lg px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wide transition"
                             >
                                 Putri
                             </button>
                         </div>
-                        <a href="{{ route('public.schedule') }}" class="font-heading text-xs font-bold uppercase tracking-wide text-garuda-pitch hover:underline">
+                        <a href="{{ route('public.schedule') }}" class="font-heading text-xs font-bold uppercase tracking-wide text-garuda-pitch hover:underline dark:text-garuda-mint">
                             Semua pertandingan
                         </a>
                     </div>
@@ -194,7 +214,7 @@
                         @endphp
                         <article
                             x-show="category === 'all' || category === '{{ $matchCategory }}'"
-                            class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
+                            class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm dark:border-emerald-900/40 dark:bg-[#0e1310]"
                             data-match-id="{{ $match->id }}"
                             data-status="{{ $match->status_match }}"
                             data-category="{{ $matchCategory }}"
@@ -204,26 +224,26 @@
                                     <span data-match-status class="rounded-full bg-garuda-mint px-3 py-1 text-xs font-bold uppercase text-garuda-obsidian">{{ $match->status_match }}</span>
                                     <x-category-badge :kategori="$matchCategory" />
                                 </div>
-                                <span class="text-right text-xs text-gray-500">{{ $match->babak }} <span aria-hidden="true">·</span> {{ $match->lapangan }}</span>
+                                <span class="text-right text-xs text-gray-500 dark:text-gray-400">{{ $match->babak }} <span aria-hidden="true">·</span> {{ $match->lapangan }}</span>
                             </div>
                             <div class="flex items-center justify-between gap-3 text-center">
-                                <span class="w-5/12 font-heading text-sm font-bold text-garuda-obsidian">{{ $match->homeTeam->nama_tim }}</span>
-                                <span data-match-score class="w-2/12 whitespace-nowrap font-display text-2xl text-garuda-pitch">{{ $match->skor_home }} - {{ $match->skor_away }}</span>
-                                <span class="w-5/12 font-heading text-sm font-bold text-garuda-obsidian">{{ $match->awayTeam->nama_tim }}</span>
+                                <span class="w-5/12 font-heading text-sm font-bold text-garuda-obsidian dark:text-gray-100">{{ $match->homeTeam->nama_tim }}</span>
+                                <span data-match-score class="w-2/12 whitespace-nowrap font-display text-2xl text-garuda-pitch dark:text-garuda-gold">{{ $match->skor_home }} - {{ $match->skor_away }}</span>
+                                <span class="w-5/12 font-heading text-sm font-bold text-garuda-obsidian dark:text-gray-100">{{ $match->awayTeam->nama_tim }}</span>
                             </div>
-                            <p class="mt-4 text-center text-xs text-gray-500">{{ $match->waktu_tanding_formatted }}</p>
+                            <p class="mt-4 text-center text-xs text-gray-500 dark:text-gray-400">{{ $match->waktu_tanding_formatted }}</p>
                         </article>
                     @empty
-                        <p class="col-span-full py-8 text-center text-sm text-gray-500">Jadwal pertandingan akan segera diumumkan.</p>
+                        <p class="col-span-full py-8 text-center text-sm text-gray-500 dark:text-gray-400">Jadwal pertandingan akan segera diumumkan.</p>
                     @endforelse
 
                     @if ($matches->isNotEmpty())
-                        <p x-show="category !== 'all' && counts[category] === 0" x-cloak class="col-span-full py-8 text-center text-sm text-gray-500">
-                            Belum ada jadwal pertandingan untuk kategori <span class="font-semibold capitalize" x-text="category"></span>.
+                        <p x-show="category !== 'all' && counts[category] === 0" x-cloak class="col-span-full py-8 text-center text-sm text-gray-500 dark:text-gray-400">
+                            Belum ada jadwal pertandingan untuk kategori <span class="font-semibold" x-text="({ putra: 'Putra Campuran', putra_junior: 'Putra Junior (Kls 7)', putri: 'Putri' })[category] || category"></span>.
                         </p>
                     @endif
                 </div>
-                <p id="score-update-status" class="mt-3 min-h-5 text-center text-xs text-gray-500" role="status" aria-live="polite"></p>
+                <p id="score-update-status" class="mt-3 min-h-5 text-center text-xs text-gray-500 dark:text-gray-400" role="status" aria-live="polite"></p>
             </section>
 
             <x-top-scorer-board
@@ -234,19 +254,19 @@
 
             <section
                 x-data="{ category: 'all', counts: @js($teamCategoryCounts) }"
-                class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8"
+                class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-emerald-900/40 dark:bg-[#141A16] sm:p-8"
             >
                 <div class="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
                     <div>
-                        <p class="font-heading text-xs font-semibold uppercase tracking-widest text-garuda-pitch">Peserta</p>
-                        <h2 class="mt-1 font-display text-3xl uppercase text-garuda-obsidian sm:text-4xl">Tim Terverifikasi</h2>
+                        <p class="font-heading text-xs font-semibold uppercase tracking-widest text-garuda-pitch dark:text-garuda-mint">Peserta</p>
+                        <h2 class="mt-1 font-display text-3xl uppercase text-garuda-obsidian dark:text-gray-100 sm:text-4xl">Tim Terverifikasi</h2>
                     </div>
-                    <div class="inline-flex self-start rounded-xl border border-gray-200 bg-gray-50 p-1 sm:self-auto" role="group" aria-label="Filter kategori tim terverifikasi">
+                    <div class="inline-flex flex-wrap self-start rounded-xl border border-gray-200 bg-gray-50 p-1 dark:border-emerald-900/40 dark:bg-[#0e1310] sm:self-auto" role="group" aria-label="Filter kategori tim terverifikasi">
                         <button
                             type="button"
                             @click="category = 'all'"
                             :aria-pressed="(category === 'all').toString()"
-                            :class="category === 'all' ? 'bg-garuda-obsidian text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian'"
+                            :class="category === 'all' ? 'bg-garuda-obsidian text-white shadow-sm dark:bg-garuda-mint dark:text-garuda-obsidian' : 'text-gray-600 hover:text-garuda-obsidian dark:text-gray-400 dark:hover:text-gray-100'"
                             class="rounded-lg px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wide transition"
                         >
                             Semua
@@ -255,16 +275,25 @@
                             type="button"
                             @click="category = 'putra'"
                             :aria-pressed="(category === 'putra').toString()"
-                            :class="category === 'putra' ? 'bg-sky-600 text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian'"
+                            :class="category === 'putra' ? 'bg-sky-600 text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian dark:text-gray-400 dark:hover:text-gray-100'"
                             class="rounded-lg px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wide transition"
                         >
-                            Putra
+                            Putra Campuran
+                        </button>
+                        <button
+                            type="button"
+                            @click="category = 'putra_junior'"
+                            :aria-pressed="(category === 'putra_junior').toString()"
+                            :class="category === 'putra_junior' ? 'bg-amber-600 text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian dark:text-gray-400 dark:hover:text-gray-100'"
+                            class="rounded-lg px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wide transition"
+                        >
+                            Putra Junior
                         </button>
                         <button
                             type="button"
                             @click="category = 'putri'"
                             :aria-pressed="(category === 'putri').toString()"
-                            :class="category === 'putri' ? 'bg-rose-600 text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian'"
+                            :class="category === 'putri' ? 'bg-rose-600 text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian dark:text-gray-400 dark:hover:text-gray-100'"
                             class="rounded-lg px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wide transition"
                         >
                             Putri
@@ -279,28 +308,34 @@
                         <article
                             x-show="category === 'all' || category === '{{ $teamCategory }}'"
                             data-team-category="{{ $teamCategory }}"
-                            class="rounded-xl border border-gray-200 bg-white p-4 text-center"
+                            class="rounded-xl border border-gray-200 bg-white p-4 text-center dark:border-emerald-900/40 dark:bg-[#0e1310]"
                         >
                             @if ($team->logo_tim)
-                                <img src="{{ asset('storage/'.$team->logo_tim) }}" alt="Logo {{ $team->nama_tim }}" class="mx-auto mb-3 h-16 w-16 rounded-full border border-gray-200 object-cover">
+                                <img src="{{ asset('storage/'.$team->logo_tim) }}" alt="Logo {{ $team->nama_tim }}" class="mx-auto mb-3 h-16 w-16 rounded-full border border-gray-200 object-cover dark:border-emerald-900/50">
                             @else
-                                <div class="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 font-heading text-xs font-bold text-garuda-pitch">TIM</div>
+                                <div class="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-gray-100 font-heading text-xs font-bold text-garuda-pitch dark:bg-emerald-950/60 dark:text-garuda-mint">TIM</div>
                             @endif
-                            <h3 class="font-heading text-sm font-bold text-garuda-obsidian">{{ $team->nama_tim }}</h3>
-                            <p class="mt-1 text-xs text-gray-500">{{ $team->asal_sekolah }}</p>
+                            <h3 class="font-heading text-sm font-bold text-garuda-obsidian dark:text-gray-100">{{ $team->nama_tim }}</h3>
+                            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">{{ $team->asal_sekolah }}</p>
                             <x-category-badge :kategori="$teamCategory" class="mt-2.5" />
                         </article>
                     @empty
-                        <p class="col-span-full py-8 text-center text-sm text-gray-500">Belum ada tim yang disetujui.</p>
+                        <p class="col-span-full py-8 text-center text-sm text-gray-500 dark:text-gray-400">Belum ada tim yang disetujui.</p>
                     @endforelse
 
                     @if ($teams->isNotEmpty())
-                        <p x-show="category !== 'all' && counts[category] === 0" x-cloak class="col-span-full py-8 text-center text-sm text-gray-500">
-                            Belum ada tim terverifikasi pada kategori <span class="font-semibold capitalize" x-text="category"></span>.
+                        <p x-show="category !== 'all' && counts[category] === 0" x-cloak class="col-span-full py-8 text-center text-sm text-gray-500 dark:text-gray-400">
+                            Belum ada tim terverifikasi pada kategori <span class="font-semibold" x-text="({ putra: 'Putra Campuran', putra_junior: 'Putra Junior (Kls 7)', putri: 'Putri' })[category] || category"></span>.
                         </p>
                     @endif
                 </div>
             </section>
+
+            <x-top-scorer-board
+                :top-scorers-putra="$topScorersPutra"
+                :top-scorers-putra-junior="$topScorersPutraJunior"
+                :top-scorers-putri="$topScorersPutri"
+            />
         </div>
     </div>
 @endsection

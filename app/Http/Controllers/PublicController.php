@@ -16,16 +16,18 @@ class PublicController extends Controller
             ->orderBy('waktu_tanding')
             ->get();
         $topScorersPutra = Player::topScorers(10, Team::KATEGORI_PUTRA)->get();
+        $topScorersPutraJunior = Player::topScorers(10, Team::KATEGORI_PUTRA_JUNIOR)->get();
         $topScorersPutri = Player::topScorers(10, Team::KATEGORI_PUTRI)->get();
 
-        return view('welcome', compact('teams', 'matches', 'topScorersPutra', 'topScorersPutri'));
+        return view('welcome', compact('teams', 'matches', 'topScorersPutra', 'topScorersPutraJunior', 'topScorersPutri'));
     }
 
     public function schedule(): View
     {
         $topScorersPutra = Player::topScorers(10, Team::KATEGORI_PUTRA)->get();
+        $topScorersPutraJunior = Player::topScorers(10, Team::KATEGORI_PUTRA_JUNIOR)->get();
         $topScorersPutri = Player::topScorers(10, Team::KATEGORI_PUTRI)->get();
 
-        return view('public.schedule', compact('topScorersPutra', 'topScorersPutri'));
+        return view('public.schedule', compact('topScorersPutra', 'topScorersPutraJunior', 'topScorersPutri'));
     }
 }

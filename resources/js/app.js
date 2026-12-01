@@ -94,7 +94,9 @@ function initializeBlueprintGrid() {
         pointer.currentY += (pointer.targetY - pointer.currentY) * 0.18;
 
         context.clearRect(0, 0, width, height);
-        context.strokeStyle = 'rgba(17, 19, 21, 0.055)';
+        context.strokeStyle = document.documentElement.classList.contains('dark')
+            ? 'rgba(46, 204, 113, 0.085)'
+            : 'rgba(17, 19, 21, 0.055)';
         context.lineWidth = 1;
 
         for (let x = 0; x <= width; x += spacing) {
@@ -130,6 +132,11 @@ function initializeBlueprintGrid() {
     window.addEventListener('pointermove', updatePointer, { passive: true });
     window.addEventListener('pointerdown', updatePointer, { passive: true });
     window.addEventListener('resize', resizeCanvas, { passive: true });
+    window.addEventListener('theme-changed', () => {
+        if (!animationFrame) {
+            draw(performance.now());
+        }
+    });
     resizeCanvas();
 }
 

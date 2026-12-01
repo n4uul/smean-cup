@@ -4,21 +4,21 @@
 
 @section('content')
     <section x-data="{ activeTab: 'matches', category: 'all' }" class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-        <div class="mb-6 flex flex-col gap-5 border-b border-gray-200 pb-6 lg:flex-row lg:items-end lg:justify-between">
+        <div class="mb-6 flex flex-col gap-5 border-b border-gray-200 pb-6 dark:border-emerald-900/40 lg:flex-row lg:items-end lg:justify-between">
             <div>
-                <p class="font-heading text-xs font-bold uppercase tracking-widest text-garuda-pitch">Real-Time Match Center</p>
-                <h1 class="mt-2 font-display text-4xl uppercase tracking-wide text-garuda-obsidian sm:text-5xl">
+                <p class="font-heading text-xs font-bold uppercase tracking-widest text-garuda-pitch dark:text-garuda-mint">Real-Time Match Center</p>
+                <h1 class="mt-2 font-display text-4xl uppercase tracking-wide text-garuda-obsidian dark:text-gray-100 sm:text-5xl">
                     Jadwal &amp; <span class="text-garuda-gold">Live Score</span>
                 </h1>
-                <p class="mt-2 text-sm text-gray-600">Pantau jadwal pertandingan, skor terbaru, dan papan Top Scorer SMEAN Cup.</p>
+                <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Pantau jadwal pertandingan, skor terbaru, dan papan Top Scorer SMEAN Cup.</p>
             </div>
             <div x-show="activeTab === 'matches'" class="flex flex-wrap items-center justify-between gap-4 sm:justify-end">
-                <div class="inline-flex rounded-xl border border-gray-200 bg-white p-1 shadow-sm" role="group" aria-label="Filter kategori pertandingan">
+                <div class="inline-flex flex-wrap rounded-xl border border-gray-200 bg-white p-1 shadow-sm dark:border-emerald-900/40 dark:bg-[#141A16]" role="group" aria-label="Filter kategori pertandingan">
                     <button
                         type="button"
                         @click="category = 'all'; window.dispatchEvent(new CustomEvent('schedule-category-change', { detail: 'all' }))"
                         :aria-pressed="(category === 'all').toString()"
-                        :class="category === 'all' ? 'bg-garuda-obsidian text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian'"
+                        :class="category === 'all' ? 'bg-garuda-obsidian text-white shadow-sm dark:bg-garuda-mint dark:text-garuda-obsidian' : 'text-gray-600 hover:text-garuda-obsidian dark:text-gray-400 dark:hover:text-gray-100'"
                         class="rounded-lg px-3.5 py-1.5 font-heading text-xs font-bold uppercase tracking-wide transition"
                     >
                         Semua
@@ -27,16 +27,25 @@
                         type="button"
                         @click="category = 'putra'; window.dispatchEvent(new CustomEvent('schedule-category-change', { detail: 'putra' }))"
                         :aria-pressed="(category === 'putra').toString()"
-                        :class="category === 'putra' ? 'bg-sky-600 text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian'"
+                        :class="category === 'putra' ? 'bg-sky-600 text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian dark:text-gray-400 dark:hover:text-gray-100'"
                         class="rounded-lg px-3.5 py-1.5 font-heading text-xs font-bold uppercase tracking-wide transition"
                     >
-                        Putra
+                        Putra Campuran
+                    </button>
+                    <button
+                        type="button"
+                        @click="category = 'putra_junior'; window.dispatchEvent(new CustomEvent('schedule-category-change', { detail: 'putra_junior' }))"
+                        :aria-pressed="(category === 'putra_junior').toString()"
+                        :class="category === 'putra_junior' ? 'bg-amber-600 text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian dark:text-gray-400 dark:hover:text-gray-100'"
+                        class="rounded-lg px-3.5 py-1.5 font-heading text-xs font-bold uppercase tracking-wide transition"
+                    >
+                        Putra Junior
                     </button>
                     <button
                         type="button"
                         @click="category = 'putri'; window.dispatchEvent(new CustomEvent('schedule-category-change', { detail: 'putri' }))"
                         :aria-pressed="(category === 'putri').toString()"
-                        :class="category === 'putri' ? 'bg-rose-600 text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian'"
+                        :class="category === 'putri' ? 'bg-rose-600 text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian dark:text-gray-400 dark:hover:text-gray-100'"
                         class="rounded-lg px-3.5 py-1.5 font-heading text-xs font-bold uppercase tracking-wide transition"
                     >
                         Putri
@@ -44,21 +53,21 @@
                 </div>
 
                 <div class="flex items-center gap-3">
-                    <span class="text-xs text-gray-500">Pembaruan otomatis</span>
-                    <span id="status-indicator" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-semibold text-emerald-800" role="status" aria-live="polite">
+                    <span class="text-xs text-gray-500 dark:text-gray-400">Pembaruan otomatis</span>
+                    <span id="status-indicator" class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300" role="status" aria-live="polite">
                         Aktif (5s)
                     </span>
                 </div>
             </div>
         </div>
 
-        <div class="mb-8 inline-flex rounded-xl border border-gray-200 bg-white p-1.5 shadow-sm" role="tablist" aria-label="Navigasi Jadwal dan Statistik">
+        <div class="mb-8 inline-flex rounded-xl border border-gray-200 bg-white p-1.5 shadow-sm dark:border-emerald-900/40 dark:bg-[#141A16]" role="tablist" aria-label="Navigasi Jadwal dan Statistik">
             <button
                 type="button"
                 role="tab"
                 @click="activeTab = 'matches'"
                 :aria-selected="(activeTab === 'matches').toString()"
-                :class="activeTab === 'matches' ? 'bg-garuda-obsidian text-garuda-gold shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian'"
+                :class="activeTab === 'matches' ? 'bg-garuda-obsidian text-garuda-gold shadow-sm dark:bg-garuda-mint dark:text-garuda-obsidian' : 'text-gray-600 hover:text-garuda-obsidian dark:text-gray-400 dark:hover:text-gray-100'"
                 class="rounded-lg px-4 py-2 font-heading text-xs font-bold uppercase tracking-wider transition"
             >
                 Jadwal &amp; Live Score
@@ -68,7 +77,7 @@
                 role="tab"
                 @click="activeTab = 'top-scorer'"
                 :aria-selected="(activeTab === 'top-scorer').toString()"
-                :class="activeTab === 'top-scorer' ? 'bg-garuda-obsidian text-garuda-gold shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian'"
+                :class="activeTab === 'top-scorer' ? 'bg-garuda-obsidian text-garuda-gold shadow-sm dark:bg-garuda-mint dark:text-garuda-obsidian' : 'text-gray-600 hover:text-garuda-obsidian dark:text-gray-400 dark:hover:text-gray-100'"
                 class="rounded-lg px-4 py-2 font-heading text-xs font-bold uppercase tracking-wider transition"
             >
                 Statistik &amp; Top Scorer
@@ -77,12 +86,12 @@
 
         <div x-show="activeTab === 'matches'">
             <div id="matches-container" class="grid grid-cols-1 gap-5 md:grid-cols-2" aria-busy="true">
-                <div class="col-span-full rounded-2xl border border-gray-200 bg-white py-16 text-center text-sm text-gray-500 shadow-sm">
+                <div class="col-span-full rounded-2xl border border-gray-200 bg-white py-16 text-center text-sm text-gray-500 shadow-sm dark:border-emerald-900/40 dark:bg-[#141A16] dark:text-gray-400">
                     Memuat data pertandingan terbaru...
                 </div>
             </div>
 
-            <div id="empty-filter-state" class="hidden rounded-2xl border border-gray-200 bg-white py-16 text-center text-sm text-gray-500 shadow-sm">
+            <div id="empty-filter-state" class="hidden rounded-2xl border border-gray-200 bg-white py-16 text-center text-sm text-gray-500 shadow-sm dark:border-emerald-900/40 dark:bg-[#141A16] dark:text-gray-400">
                 Belum ada jadwal pertandingan untuk kategori ini.
             </div>
         </div>
@@ -90,6 +99,7 @@
         <div x-show="activeTab === 'top-scorer'" x-cloak>
             <x-top-scorer-board
                 :top-scorers-putra="$topScorersPutra"
+                :top-scorers-putra-junior="$topScorersPutraJunior"
                 :top-scorers-putri="$topScorersPutri"
             />
         </div>
@@ -116,16 +126,23 @@
             }
 
             function categoryPresentation(kategori) {
+                if (kategori === 'putra_junior') {
+                    return {
+                        className: 'inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 font-heading text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:border-amber-500/30 dark:bg-amber-950/50 dark:text-amber-300',
+                        label: 'Putra Junior · Kls 7',
+                    };
+                }
+
                 if (kategori === 'putri') {
                     return {
-                        className: 'inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 font-heading text-[10px] font-bold uppercase tracking-wider text-rose-700',
+                        className: 'inline-flex items-center rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 font-heading text-[10px] font-bold uppercase tracking-wider text-rose-700 dark:border-rose-500/30 dark:bg-rose-950/50 dark:text-rose-300',
                         label: 'Putri',
                     };
                 }
 
                 return {
-                    className: 'inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-heading text-[10px] font-bold uppercase tracking-wider text-sky-700',
-                    label: 'Putra',
+                    className: 'inline-flex items-center rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 font-heading text-[10px] font-bold uppercase tracking-wider text-sky-700 dark:border-sky-500/30 dark:bg-sky-950/50 dark:text-sky-300',
+                    label: 'Putra Campuran',
                 };
             }
 
@@ -174,27 +191,27 @@
             function matchStatusPresentation(status) {
                 if (status === 'live') {
                     return {
-                        className: 'rounded-full bg-red-100 px-3 py-1 font-semibold uppercase tracking-wide text-red-800',
+                        className: 'rounded-full bg-red-100 px-3 py-1 font-semibold uppercase tracking-wide text-red-800 dark:bg-red-950/70 dark:text-red-300',
                         label: 'LIVE',
                     };
                 }
                 if (status === 'finished') {
                     return {
-                        className: 'rounded-full bg-emerald-100 px-3 py-1 font-semibold uppercase tracking-wide text-emerald-800',
+                        className: 'rounded-full bg-emerald-100 px-3 py-1 font-semibold uppercase tracking-wide text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300',
                         label: 'SELESAI',
                     };
                 }
 
                 return {
-                    className: 'rounded-full bg-amber-100 px-3 py-1 font-semibold uppercase tracking-wide text-amber-800',
+                    className: 'rounded-full bg-amber-100 px-3 py-1 font-semibold uppercase tracking-wide text-amber-800 dark:bg-amber-950/70 dark:text-amber-300',
                     label: 'AKAN DATANG',
                 };
             }
 
             function createTeamSummary(team, fallback, alignment, side) {
                 const wrapper = createElement('div', `col-span-4 text-center ${alignment}`);
-                const name = createElement('h2', 'truncate font-heading text-sm font-bold text-garuda-obsidian sm:text-base', team?.nama_tim || fallback);
-                const school = createElement('p', 'truncate text-xs text-gray-500', team?.asal_sekolah || '');
+                const name = createElement('h2', 'truncate font-heading text-sm font-bold text-garuda-obsidian dark:text-gray-100 sm:text-base', team?.nama_tim || fallback);
+                const school = createElement('p', 'truncate text-xs text-gray-500 dark:text-gray-400', team?.asal_sekolah || '');
                 name.dataset.teamName = side;
                 school.dataset.teamSchool = side;
                 wrapper.append(
@@ -249,7 +266,17 @@
                     'button',
                     `hype-vote-button flex min-w-0 items-center justify-between gap-2 rounded-xl ${colorClass} px-3 py-2.5 text-left font-heading text-xs font-bold uppercase text-garuda-obsidian shadow-sm hover:shadow-md disabled:cursor-wait disabled:opacity-70 sm:text-[11px]`,
                 );
-                const label = createElement('span', 'truncate', `🔥 Dukung ${teamName}`);
+                const label = createElement('span', 'inline-flex min-w-0 items-center gap-1.5 truncate');
+                const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                icon.setAttribute('class', 'h-4 w-4 shrink-0 text-orange-600');
+                icon.setAttribute('viewBox', '0 0 24 24');
+                icon.setAttribute('fill', 'currentColor');
+                icon.setAttribute('aria-hidden', 'true');
+                icon.setAttribute('focusable', 'false');
+                const flame = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                flame.setAttribute('d', 'M12 2c1.2 3.2-.2 4.7-1.5 6.4-1 1.3-1.8 2.6-1.8 4.6a3.3 3.3 0 0 0 6.6 0c0-1.1-.4-2.2-1.1-3.2 3.6 2.1 5.6 5.1 5.6 8.1a7.8 7.8 0 0 1-15.6 0c0-4 2.4-7.3 6.3-10.4C10 10.1 10.4 12 12 12c1.4 0 2.1-1.4 2-2.8C13.9 6.4 11.6 5 12 2Z');
+                icon.append(flame);
+                label.append(icon, createElement('span', 'truncate', `Dukung ${teamName}`));
                 const counter = createElement('span', 'inline-flex min-w-8 shrink-0 items-center justify-center rounded-full bg-black/10 px-2 py-1 text-xs tabular-nums', String(count));
 
                 button.type = 'button';
@@ -265,21 +292,21 @@
             function createHypeSection(match) {
                 const homeName = match.home_team?.nama_tim || 'Tim Home';
                 const awayName = match.away_team?.nama_tim || 'Tim Away';
-                const section = createElement('section', 'mt-4 border-t border-gray-100 pt-4');
+                const section = createElement('section', 'mt-4 border-t border-gray-100 pt-4 dark:border-emerald-900/40');
                 const heading = createElement('div', 'mb-3 flex items-center justify-between gap-2');
-                const title = createElement('h3', 'font-heading text-xs font-bold uppercase tracking-wide text-garuda-obsidian', 'Dukungan Suporter');
-                const total = createElement('span', 'text-xs text-gray-500', '0 dukungan');
+                const title = createElement('h3', 'font-heading text-xs font-bold uppercase tracking-wide text-garuda-obsidian dark:text-gray-100', 'Dukungan Suporter');
+                const total = createElement('span', 'text-xs text-gray-500 dark:text-gray-400', '0 dukungan');
                 total.dataset.hypeTotal = '';
                 heading.append(title, total);
 
                 const percentages = createElement('div', 'mb-1 flex items-center justify-between gap-2 text-xs font-semibold');
-                const homePercentage = createElement('span', 'min-w-0 truncate text-garuda-pitch', `${homeName} 0%`);
-                const awayPercentage = createElement('span', 'min-w-0 truncate text-right text-amber-700', `0% ${awayName}`);
+                const homePercentage = createElement('span', 'min-w-0 truncate text-garuda-pitch dark:text-garuda-mint', `${homeName} 0%`);
+                const awayPercentage = createElement('span', 'min-w-0 truncate text-right text-amber-700 dark:text-amber-400', `0% ${awayName}`);
                 homePercentage.dataset.hypePercent = 'home';
                 awayPercentage.dataset.hypePercent = 'away';
                 percentages.append(homePercentage, awayPercentage);
 
-                const progress = createElement('div', 'flex h-3 overflow-hidden rounded-full bg-gray-100');
+                const progress = createElement('div', 'flex h-3 overflow-hidden rounded-full bg-gray-100 dark:bg-[#0b0f0d]');
                 const homeBar = createElement('div', 'hype-progress-fill h-full bg-garuda-mint');
                 const awayBar = createElement('div', 'hype-progress-fill h-full bg-garuda-gold');
                 progress.dataset.hypeProgress = '';
@@ -387,7 +414,7 @@
                             result.data.hype_home_count,
                             result.data.hype_away_count,
                         );
-                        currentCard.querySelector('[data-hype-status]').textContent = 'Dukungan terkirim! 🔥';
+                        currentCard.querySelector('[data-hype-status]').textContent = 'Dukungan terkirim!';
 
                         const votedButton = currentCard.querySelector(`button[data-hype-side="${teamSide}"]`);
                         votedButton?.classList.remove('is-cheering');
@@ -418,14 +445,14 @@
             function createMatchCard(match) {
                 const kategori = match.home_team?.kategori || match.away_team?.kategori || 'putra';
                 const catPres = categoryPresentation(kategori);
-                const card = createElement('article', 'rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-gray-300');
+                const card = createElement('article', 'rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-gray-300 dark:border-emerald-900/40 dark:bg-[#141A16] dark:hover:border-emerald-700/60');
                 card.dataset.matchId = String(match.id);
                 card.dataset.status = match.status_match;
                 card.dataset.category = kategori;
 
-                const top = createElement('div', 'mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500');
+                const top = createElement('div', 'mb-4 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500 dark:text-gray-400');
                 const leftMeta = createElement('div', 'flex flex-wrap items-center gap-2');
-                leftMeta.append(createElement('span', 'rounded-md bg-gray-100 px-3 py-1 text-gray-700', match.lapangan || 'Dome Garuda Hitam'));
+                leftMeta.append(createElement('span', 'rounded-md bg-gray-100 px-3 py-1 text-gray-700 dark:bg-[#0e1310] dark:text-gray-300', match.lapangan || 'Dome Garuda Hitam'));
                 const catBadge = createElement('span', catPres.className, catPres.label);
                 catBadge.dataset.matchCategory = '';
                 leftMeta.append(catBadge);
@@ -436,7 +463,7 @@
                 top.append(leftMeta, statusBadge);
 
                 const teams = createElement('div', 'my-5 grid grid-cols-9 items-center gap-2');
-                const score = createElement('div', 'col-span-1 rounded-lg bg-garuda-obsidian px-1 py-2 text-center font-display text-2xl text-garuda-gold sm:text-3xl', `${match.skor_home ?? 0} : ${match.skor_away ?? 0}`);
+                const score = createElement('div', 'col-span-1 rounded-lg bg-garuda-obsidian px-1 py-2 text-center font-display text-2xl text-garuda-gold dark:bg-[#0b0f0d] dark:ring-1 dark:ring-emerald-900/50 sm:text-3xl', `${match.skor_home ?? 0} : ${match.skor_away ?? 0}`);
                 score.dataset.matchScore = '';
                 teams.append(
                     createTeamSummary(match.home_team, 'Tim Home', 'sm:text-right', 'home'),
@@ -444,11 +471,11 @@
                     createTeamSummary(match.away_team, 'Tim Away', 'sm:text-left', 'away'),
                 );
 
-                const details = createElement('div', 'flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4 text-xs text-gray-500');
+                const details = createElement('div', 'flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4 text-xs text-gray-500 dark:border-emerald-900/40 dark:text-gray-400');
                 const round = createElement('span', '', 'Babak: ');
-                round.append(createElement('strong', 'font-semibold uppercase text-garuda-obsidian', match.babak || 'Grup'));
+                round.append(createElement('strong', 'font-semibold uppercase text-garuda-obsidian dark:text-gray-100', match.babak || 'Grup'));
                 const time = createElement('span', '', 'Waktu: ');
-                const timeValue = createElement('strong', 'font-semibold text-garuda-obsidian', match.waktu_tanding_formatted || formatMatchTime(match.waktu_tanding));
+                const timeValue = createElement('strong', 'font-semibold text-garuda-obsidian dark:text-gray-100', match.waktu_tanding_formatted || formatMatchTime(match.waktu_tanding));
                 timeValue.dataset.matchTime = '';
                 time.append(timeValue);
                 details.append(round, time);
@@ -471,8 +498,8 @@
             });
 
             function showMessage(message) {
-                const emptyState = createElement('div', 'col-span-full rounded-2xl border border-gray-200 bg-white py-16 text-center shadow-sm');
-                emptyState.append(createElement('p', 'text-sm text-gray-500', message));
+                const emptyState = createElement('div', 'col-span-full rounded-2xl border border-gray-200 bg-white py-16 text-center shadow-sm dark:border-emerald-900/40 dark:bg-[#141A16]');
+                emptyState.append(createElement('p', 'text-sm text-gray-500 dark:text-gray-400', message));
                 container.replaceChildren(emptyState);
             }
 
@@ -519,13 +546,13 @@
 
                     hasLoadedData = true;
                     container.setAttribute('aria-busy', 'false');
-                    statusIndicator.className = 'inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-semibold text-emerald-800';
+                    statusIndicator.className = 'inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1.5 text-xs font-semibold text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300';
                     if (statusIndicator.textContent !== 'Aktif (5s)') {
                         statusIndicator.textContent = 'Aktif (5s)';
                     }
                 } catch (error) {
                     console.error('Gagal mengambil data live score:', error);
-                    statusIndicator.className = 'inline-flex items-center gap-1.5 rounded-full bg-red-100 px-3 py-1.5 text-xs font-semibold text-red-800';
+                    statusIndicator.className = 'inline-flex items-center gap-1.5 rounded-full bg-red-100 px-3 py-1.5 text-xs font-semibold text-red-800 dark:bg-red-950/70 dark:text-red-300';
                     if (statusIndicator.textContent !== 'Koneksi terputus') {
                         statusIndicator.textContent = 'Koneksi terputus';
                     }

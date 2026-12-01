@@ -42,7 +42,7 @@ class MatchController extends Controller
 
         if ($homeTeam->kategori !== $awayTeam->kategori) {
             throw ValidationException::withMessages([
-                'team_away_id' => 'Pertandingan hanya boleh mempertemukan tim dengan kategori yang sama (Putra vs Putra atau Putri vs Putri).',
+                'team_away_id' => 'Pertandingan hanya boleh mempertemukan tim dengan kategori yang sama (Putra Campuran, Putra Junior Kls 7, atau Putri).',
             ]);
         }
 
