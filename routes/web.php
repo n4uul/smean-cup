@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicController::class, 'index'])->name('home');
 Route::get('/jadwal', [PublicController::class, 'schedule'])->name('public.schedule');
+Route::get('/regulasi', [PublicController::class, 'rules'])->name('public.rules');
 Route::post('/api/matches/{match}/hype', [HypeVoteController::class, 'store'])->name('api.matches.hype');
 
 Route::middleware('auth')->group(function () {
@@ -28,6 +29,8 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'is_admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/teams', [TeamVerificationController::class, 'index'])->name('teams.index');
+    Route::get('/teams/export', [TeamVerificationController::class, 'export'])->name('teams.export');
+    Route::get('/teams/{team}/roster/print', [TeamVerificationController::class, 'printRoster'])->name('teams.printRoster');
     Route::patch('/teams/{team}/status', [TeamVerificationController::class, 'updateStatus'])->name('teams.updateStatus');
     Route::delete('/teams/{team}', [TeamVerificationController::class, 'destroy'])->name('teams.destroy');
     Route::get('/matches', [MatchController::class, 'index'])->name('matches.index');

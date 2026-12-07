@@ -67,6 +67,7 @@ class TeamVerificationTest extends TestCase
             'asal_sekolah' => 'SMA Garut',
             'nama_pelatih' => 'Pelatih',
             'no_wa' => '08123456789',
+            'bukti_pembayaran' => 'payments/garut-united.pdf',
             'status_verifikasi' => 'pending',
         ]);
 
@@ -76,6 +77,7 @@ class TeamVerificationTest extends TestCase
             ->assertSee($team->nama_tim)
             ->assertSee('Putri')
             ->assertSee($team->user->email)
+            ->assertSee('Lihat Bukti Bayar')
             ->assertSee('Setujui')
             ->assertSee('Tolak');
     }
@@ -121,6 +123,7 @@ class TeamVerificationTest extends TestCase
 
         $logoPath = UploadedFile::fake()->create('logo.jpg', 100, 'image/jpeg')->store('logos', 'public');
         $berkasPath = UploadedFile::fake()->create('syarat.pdf', 100)->store('berkas', 'public');
+        $paymentPath = UploadedFile::fake()->create('transfer.pdf', 100)->store('payments', 'public');
 
         $team = Team::create([
             'user_id' => User::factory()->create()->id,
@@ -130,6 +133,7 @@ class TeamVerificationTest extends TestCase
             'no_wa' => '08123456789',
             'logo_tim' => $logoPath,
             'berkas_syarat' => $berkasPath,
+            'bukti_pembayaran' => $paymentPath,
             'status_verifikasi' => 'approved',
         ]);
 
@@ -152,6 +156,7 @@ class TeamVerificationTest extends TestCase
 
         Storage::disk('public')->assertExists($logoPath);
         Storage::disk('public')->assertExists($berkasPath);
+        Storage::disk('public')->assertExists($paymentPath);
 
         $this->actingAs($admin)
             ->delete(route('admin.teams.destroy', $team))
@@ -164,6 +169,7 @@ class TeamVerificationTest extends TestCase
 
         Storage::disk('public')->assertMissing($logoPath);
         Storage::disk('public')->assertMissing($berkasPath);
+        Storage::disk('public')->assertMissing($paymentPath);
     }
 
     public function test_deleting_one_team_keeps_files_shared_with_other_teams(): void
@@ -175,8 +181,10 @@ class TeamVerificationTest extends TestCase
         $participant = User::factory()->create();
         $logoPath = 'logos/shared-school-logo.png';
         $documentPath = 'berkas/shared-school-requirements.pdf';
+        $paymentPath = 'payments/shared-payment.pdf';
         Storage::disk('public')->put($logoPath, 'shared logo');
         Storage::disk('public')->put($documentPath, 'shared requirements');
+        Storage::disk('public')->put($paymentPath, 'shared payment');
 
         $firstTeam = Team::create([
             'user_id' => $participant->id,
@@ -186,6 +194,7 @@ class TeamVerificationTest extends TestCase
             'no_wa' => '08123456789',
             'logo_tim' => $logoPath,
             'berkas_syarat' => $documentPath,
+            'bukti_pembayaran' => $paymentPath,
             'status_verifikasi' => 'pending',
         ]);
         $secondTeam = Team::create([
@@ -196,6 +205,7 @@ class TeamVerificationTest extends TestCase
             'no_wa' => '08123456789',
             'logo_tim' => $logoPath,
             'berkas_syarat' => $documentPath,
+            'bukti_pembayaran' => $paymentPath,
             'status_verifikasi' => 'pending',
         ]);
 
@@ -206,6 +216,7 @@ class TeamVerificationTest extends TestCase
         $this->assertDatabaseHas('teams', ['id' => $secondTeam->id]);
         Storage::disk('public')->assertExists($logoPath);
         Storage::disk('public')->assertExists($documentPath);
+        Storage::disk('public')->assertExists($paymentPath);
     }
 
     public function test_non_admin_cannot_delete_a_team(): void

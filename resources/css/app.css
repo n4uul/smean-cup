@@ -10,13 +10,13 @@
 
 @layer components {
     .hero-mesh-background {
-        background-color: #061b0d;
+        background-color: #06140a;
         background-image:
-            radial-gradient(ellipse 46% 58% at 84% 72%, rgba(234, 179, 8, 0.18) 0%, transparent 65%),
-            radial-gradient(ellipse 52% 62% at 78% 36%, rgba(34, 197, 94, 0.22) 0%, transparent 62%),
-            radial-gradient(ellipse 65% 45% at 50% 0%, rgba(34, 197, 94, 0.22) 0%, transparent 60%),
-            radial-gradient(ellipse 45% 45% at 12% 18%, rgba(20, 90, 43, 0.45) 0%, transparent 55%),
-            linear-gradient(128deg, #061b0d 0%, #082212 28%, #145a2b 66%, #1b7a3a 100%);
+            linear-gradient(90deg, rgba(6, 20, 10, 0.72) 0%, rgba(6, 20, 10, 0.35) 55%, rgba(6, 20, 10, 0.15) 100%),
+            url('/images/hero-bg.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
     }
 
     .hype-progress-fill {
@@ -50,10 +50,36 @@
         }
     }
 
+    .countdown-bg {
+        background-color: #06140a;
+        background-image: url('/images/countdown-bg.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    @keyframes tickDot {
+        0%,
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        50% {
+            opacity: 0.35;
+            transform: scale(0.75);
+        }
+    }
+
+    .tick-dot {
+        animation: tickDot 1s ease-in-out infinite;
+    }
+
     @media (prefers-reduced-motion: reduce) {
         .hype-progress-fill,
         .hype-vote-button,
-        .hype-vote-button.is-cheering {
+        .hype-vote-button.is-cheering,
+        .tick-dot {
             animation: none;
             transition: none;
         }

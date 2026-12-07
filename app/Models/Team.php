@@ -27,6 +27,7 @@ class Team extends Model
         'no_wa',
         'logo_tim',
         'berkas_syarat',
+        'bukti_pembayaran',
         'status_verifikasi',
     ];
 

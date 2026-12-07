@@ -13,12 +13,35 @@ use Illuminate\Validation\ValidationException;
 
 class MatchController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $matches = MatchModel::with([
+        $query = MatchModel::with([
             'homeTeam.players' => fn ($query) => $query->orderBy('nomor_punggung'),
             'awayTeam.players' => fn ($query) => $query->orderBy('nomor_punggung'),
-        ])->latest()->get();
+        ]);
+
+        if ($request->filled('search')) {
+            $search = trim((string) $request->input('search'));
+            $query->where(function ($q) use ($search) {
+                $q->whereHas('homeTeam', fn ($tq) => $tq->where('nama_tim', 'like', "%{$search}%"))
+                    ->orWhereHas('awayTeam', fn ($tq) => $tq->where('nama_tim', 'like', "%{$search}%"));
+            });
+        }
+
+        if ($request->filled('kategori') && array_key_exists($request->input('kategori'), Team::KATEGORI_LIST)) {
+            $kategori = $request->input('kategori');
+            $query->whereHas('homeTeam', fn ($tq) => $tq->where('kategori', $kategori));
+        }
+
+        if ($request->filled('babak') && in_array($request->input('babak'), MatchModel::babakOptions(), true)) {
+            $query->where('babak', $request->input('babak'));
+        }
+
+        if ($request->filled('status_match') && in_array($request->input('status_match'), ['upcoming', 'live', 'finished'], true)) {
+            $query->where('status_match', $request->input('status_match'));
+        }
+
+        $matches = $query->latest()->paginate(15)->withQueryString();
         $teams = Team::where('status_verifikasi', 'approved')
             ->orderBy('kategori')
             ->orderBy('nama_tim')
@@ -34,7 +57,7 @@ class MatchController extends Controller
             'team_away_id' => ['required', 'integer', Rule::exists('teams', 'id')->where('status_verifikasi', 'approved')],
             'waktu_tanding' => ['required', 'date'],
             'lapangan' => ['required', 'string', 'max:255'],
-            'babak' => ['required', 'string', 'max:255'],
+            'babak' => ['required', 'string', Rule::in(MatchModel::babakOptions())],
         ]);
 
         $homeTeam = Team::findOrFail($validated['team_home_id']);
@@ -60,6 +83,7 @@ class MatchController extends Controller
             'skor_home' => ['required', 'integer', 'min:0'],
             'skor_away' => ['required', 'integer', 'min:0'],
             'status_match' => ['required', Rule::in(['upcoming', 'live', 'finished'])],
+            'babak' => ['sometimes', 'required', 'string', Rule::in(MatchModel::babakOptions())],
         ]);
 
         $match->update($validated);

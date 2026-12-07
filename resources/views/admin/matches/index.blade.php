@@ -150,7 +150,19 @@
                 </div>
                 <div>
                     <label for="babak" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-700 dark:text-gray-300">Babak</label>
-                    <input id="babak" type="text" name="babak" value="{{ old('babak') }}" maxlength="255" placeholder="Contoh: Penyisihan Grup A" required class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#0e1310] dark:text-gray-100 dark:placeholder:text-gray-500 dark:focus:border-garuda-mint">
+                    <select id="babak" name="babak" required class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#0e1310] dark:text-gray-100 dark:focus:border-garuda-mint">
+                        <option value="" disabled @selected(! old('babak'))>Pilih Babak Pertandingan</option>
+                        <optgroup label="Fase Grup">
+                            @foreach (\App\Models\MatchModel::GROUP_STAGES as $stage)
+                                <option value="{{ $stage }}" @selected(old('babak') === $stage)>{{ $stage }}</option>
+                            @endforeach
+                        </optgroup>
+                        <optgroup label="Fase Gugur (Knockout)">
+                            @foreach (\App\Models\MatchModel::KNOCKOUT_STAGES as $stage)
+                                <option value="{{ $stage }}" @selected(old('babak') === $stage)>{{ $stage }}</option>
+                            @endforeach
+                        </optgroup>
+                    </select>
                     @error('babak') <p class="mt-1 text-xs text-red-500">{{ $message }}</p> @enderror
                 </div>
                 <div class="flex items-end md:col-span-2 lg:col-span-3 lg:justify-end">
@@ -162,10 +174,82 @@
         </section>
 
         <section class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-emerald-900/40 dark:bg-[#141A16] sm:p-8">
-            <div class="mb-5">
-                <h2 class="font-heading text-xl font-bold uppercase tracking-wide text-garuda-obsidian dark:text-gray-100">Kontrol Live Score Pertandingan</h2>
-                <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Gunakan tombol +/− untuk menyimpan perubahan skor tanpa memuat ulang halaman.</p>
+            <div class="mb-5 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                <div>
+                    <h2 class="font-heading text-xl font-bold uppercase tracking-wide text-garuda-obsidian dark:text-gray-100">Kontrol Live Score Pertandingan</h2>
+                    <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Gunakan tombol +/− untuk menyimpan perubahan skor tanpa memuat ulang halaman.</p>
+                </div>
+                <span class="text-sm font-semibold text-gray-600 dark:text-gray-400">{{ $matches->total() }} pertandingan</span>
             </div>
+
+            <form method="GET" action="{{ route('admin.matches.index') }}" class="mb-6 grid grid-cols-1 gap-3 rounded-xl border border-gray-200 bg-gray-50/70 p-4 dark:border-emerald-900/40 dark:bg-[#0e1310]/70 sm:grid-cols-2 lg:grid-cols-6">
+                <div class="lg:col-span-2">
+                    <label for="match_search" class="sr-only">Cari nama tim</label>
+                    <input
+                        id="match_search"
+                        type="text"
+                        name="search"
+                        value="{{ request('search') }}"
+                        placeholder="Cari nama tim home / away..."
+                        class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#141A16] dark:text-gray-100 dark:placeholder:text-gray-500 dark:focus:border-garuda-mint"
+                    >
+                </div>
+                <div>
+                    <label for="match_filter_kategori" class="sr-only">Filter Kategori</label>
+                    <select
+                        id="match_filter_kategori"
+                        name="kategori"
+                        class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#141A16] dark:text-gray-100 dark:focus:border-garuda-mint"
+                    >
+                        <option value="">Semua Kategori</option>
+                        @foreach (\App\Models\Team::KATEGORI_LIST as $key => $label)
+                            <option value="{{ $key }}" @selected(request('kategori') === $key)>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label for="match_filter_babak" class="sr-only">Filter Babak</label>
+                    <select
+                        id="match_filter_babak"
+                        name="babak"
+                        class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#141A16] dark:text-gray-100 dark:focus:border-garuda-mint"
+                    >
+                        <option value="">Semua Babak</option>
+                        @foreach (\App\Models\MatchModel::babakOptions() as $stage)
+                            <option value="{{ $stage }}" @selected(request('babak') === $stage)>{{ $stage }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label for="match_filter_status" class="sr-only">Filter Status</label>
+                    <select
+                        id="match_filter_status"
+                        name="status_match"
+                        class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#141A16] dark:text-gray-100 dark:focus:border-garuda-mint"
+                    >
+                        <option value="">Semua Status</option>
+                        <option value="upcoming" @selected(request('status_match') === 'upcoming')>Upcoming</option>
+                        <option value="live" @selected(request('status_match') === 'live')>Live</option>
+                        <option value="finished" @selected(request('status_match') === 'finished')>Finished</option>
+                    </select>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button
+                        type="submit"
+                        class="flex-1 rounded-xl bg-garuda-mint px-4 py-2.5 font-heading text-xs font-bold uppercase tracking-wider text-garuda-obsidian transition hover:bg-emerald-400"
+                    >
+                        Filter
+                    </button>
+                    @if (request()->hasAny(['search', 'kategori', 'babak', 'status_match']) && (request('search') || request('kategori') || request('babak') || request('status_match')))
+                        <a
+                            href="{{ route('admin.matches.index') }}"
+                            class="rounded-xl border border-gray-300 bg-white px-3 py-2.5 font-heading text-xs font-bold uppercase text-gray-600 transition hover:bg-gray-100 dark:border-emerald-900/50 dark:bg-[#141A16] dark:text-gray-300 dark:hover:bg-emerald-950/60"
+                        >
+                            Reset
+                        </a>
+                    @endif
+                </div>
+            </form>
 
             <div class="overflow-x-auto">
                 <table class="w-full border-collapse text-left font-sans text-sm">
@@ -292,12 +376,27 @@
                                     </div>
                                 </td>
                                 <td class="px-4 py-4">
-                                    <label for="status-match-{{ $match->id }}" class="sr-only">Status {{ $match->homeTeam->nama_tim }} vs {{ $match->awayTeam->nama_tim }}</label>
-                                    <select id="status-match-{{ $match->id }}" form="match-update-{{ $match->id }}" name="status_match" class="rounded-lg border border-gray-300 bg-white px-2 py-2 text-xs text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#0e1310] dark:text-gray-100 dark:focus:border-garuda-mint">
-                                        <option value="upcoming" @selected($match->status_match === 'upcoming')>Akan Datang</option>
-                                        <option value="live" @selected($match->status_match === 'live')>Live</option>
-                                        <option value="finished" @selected($match->status_match === 'finished')>FT (Selesai)</option>
-                                    </select>
+                                    <div class="flex flex-col gap-2">
+                                        <label for="status-match-{{ $match->id }}" class="sr-only">Status {{ $match->homeTeam->nama_tim }} vs {{ $match->awayTeam->nama_tim }}</label>
+                                        <select id="status-match-{{ $match->id }}" form="match-update-{{ $match->id }}" name="status_match" class="rounded-lg border border-gray-300 bg-white px-2 py-2 text-xs text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#0e1310] dark:text-gray-100 dark:focus:border-garuda-mint">
+                                            <option value="upcoming" @selected($match->status_match === 'upcoming')>Akan Datang</option>
+                                            <option value="live" @selected($match->status_match === 'live')>Live</option>
+                                            <option value="finished" @selected($match->status_match === 'finished')>FT (Selesai)</option>
+                                        </select>
+                                        <label for="babak-match-{{ $match->id }}" class="sr-only">Babak {{ $match->homeTeam->nama_tim }} vs {{ $match->awayTeam->nama_tim }}</label>
+                                        <select id="babak-match-{{ $match->id }}" form="match-update-{{ $match->id }}" name="babak" class="rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-xs text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#0e1310] dark:text-gray-100 dark:focus:border-garuda-mint">
+                                            <optgroup label="Fase Grup">
+                                                @foreach (\App\Models\MatchModel::GROUP_STAGES as $stage)
+                                                    <option value="{{ $stage }}" @selected($match->babak === $stage)>{{ $stage }}</option>
+                                                @endforeach
+                                            </optgroup>
+                                            <optgroup label="Fase Gugur">
+                                                @foreach (\App\Models\MatchModel::KNOCKOUT_STAGES as $stage)
+                                                    <option value="{{ $stage }}" @selected($match->babak === $stage)>{{ $stage }}</option>
+                                                @endforeach
+                                            </optgroup>
+                                        </select>
+                                    </div>
                                 </td>
                                 <td class="px-4 py-4 text-center">
                                     <div class="flex flex-wrap items-center justify-center gap-2">
@@ -391,6 +490,12 @@
                     @endforeach
                 </table>
             </div>
+
+            @if ($matches->hasPages())
+                <div class="mt-6 border-t border-gray-200 pt-4 dark:border-emerald-900/40">
+                    {{ $matches->links() }}
+                </div>
+            @endif
         </section>
 
         <!-- Pop-up Modal Konfirmasi Hapus Jadwal Pertandingan -->

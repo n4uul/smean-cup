@@ -47,7 +47,7 @@ class MatchManagementTest extends TestCase
                 'team_away_id' => $away->id,
                 'waktu_tanding' => '2026-12-01T10:00',
                 'lapangan' => 'Lapangan Utama',
-                'babak' => 'Penyisihan',
+                'babak' => 'Grup A',
             ])
             ->assertRedirect()
             ->assertSessionHasNoErrors();
@@ -59,6 +59,26 @@ class MatchManagementTest extends TestCase
             'skor_home' => 0,
             'skor_away' => 0,
         ]);
+    }
+
+    public function test_admin_cannot_schedule_a_match_with_invalid_babak(): void
+    {
+        $admin = $this->createAdmin();
+        $home = $this->createTeam('Home Team');
+        $away = $this->createTeam('Away Team');
+
+        $this->actingAs($admin)
+            ->from(route('admin.matches.index'))
+            ->post(route('admin.matches.store'), [
+                'team_home_id' => $home->id,
+                'team_away_id' => $away->id,
+                'waktu_tanding' => '2026-12-01T10:00',
+                'lapangan' => 'Lapangan Utama',
+                'babak' => 'Babak Acak',
+            ])
+            ->assertSessionHasErrors('babak');
+
+        $this->assertDatabaseCount('matches', 0);
     }
 
     public function test_admin_cannot_schedule_a_match_with_the_same_team_twice(): void
@@ -73,7 +93,7 @@ class MatchManagementTest extends TestCase
                 'team_away_id' => $team->id,
                 'waktu_tanding' => '2026-12-01T10:00',
                 'lapangan' => 'Lapangan Utama',
-                'babak' => 'Penyisihan',
+                'babak' => 'Grup A',
             ])
             ->assertSessionHasErrors('team_home_id');
 
@@ -94,7 +114,7 @@ class MatchManagementTest extends TestCase
                 'team_away_id' => $putri->id,
                 'waktu_tanding' => '2026-12-01T10:00',
                 'lapangan' => 'Lapangan Utama',
-                'babak' => 'Penyisihan',
+                'babak' => 'Grup A',
             ])
             ->assertSessionHasErrors('team_away_id');
 
@@ -105,7 +125,7 @@ class MatchManagementTest extends TestCase
                 'team_away_id' => $junior->id,
                 'waktu_tanding' => '2026-12-01T11:00',
                 'lapangan' => 'Lapangan Utama',
-                'babak' => 'Penyisihan',
+                'babak' => 'Grup A',
             ])
             ->assertSessionHasErrors('team_away_id');
 
@@ -124,7 +144,7 @@ class MatchManagementTest extends TestCase
                 'team_away_id' => $away->id,
                 'waktu_tanding' => '2026-03-10T09:30',
                 'lapangan' => 'Lapangan Utama',
-                'babak' => 'Penyisihan',
+                'babak' => 'Grup B',
             ])
             ->assertRedirect()
             ->assertSessionHasNoErrors();
@@ -132,6 +152,7 @@ class MatchManagementTest extends TestCase
         $this->assertDatabaseHas('matches', [
             'team_home_id' => $home->id,
             'team_away_id' => $away->id,
+            'babak' => 'Grup B',
         ]);
     }
 
@@ -147,7 +168,7 @@ class MatchManagementTest extends TestCase
                 'team_away_id' => $away->id,
                 'waktu_tanding' => '2026-03-10T08:30',
                 'lapangan' => 'Lapangan Utama',
-                'babak' => 'Penyisihan',
+                'babak' => 'Semifinal',
             ])
             ->assertRedirect()
             ->assertSessionHasNoErrors();

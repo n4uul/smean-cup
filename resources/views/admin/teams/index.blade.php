@@ -43,50 +43,78 @@
             </div>
         @endif
 
-        <section x-data="{ categoryFilter: 'all' }" class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-emerald-900/40 dark:bg-[#141A16]">
+        <section class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-emerald-900/40 dark:bg-[#141A16]">
             <div class="flex flex-col justify-between gap-4 border-b border-gray-200 p-6 dark:border-emerald-900/40 lg:flex-row lg:items-center">
                 <div>
                     <h2 class="font-heading text-lg font-bold text-garuda-obsidian dark:text-gray-100">Tim Pendaftar</h2>
                     <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">Logo dan berkas dibuka pada tab baru untuk ditinjau.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-3">
-                    <div class="inline-flex flex-wrap rounded-xl border border-gray-200 bg-gray-50 p-1 dark:border-emerald-900/40 dark:bg-[#0e1310]" role="group" aria-label="Filter kategori tim">
-                        <button
-                            type="button"
-                            @click="categoryFilter = 'all'"
-                            :class="categoryFilter === 'all' ? 'bg-garuda-obsidian text-white shadow-sm dark:bg-garuda-mint dark:text-garuda-obsidian' : 'text-gray-600 hover:text-garuda-obsidian dark:text-gray-400 dark:hover:text-gray-100'"
-                            class="rounded-lg px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wide transition"
-                        >
-                            Semua
-                        </button>
-                        <button
-                            type="button"
-                            @click="categoryFilter = 'putra'"
-                            :class="categoryFilter === 'putra' ? 'bg-sky-600 text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian dark:text-gray-400 dark:hover:text-gray-100'"
-                            class="rounded-lg px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wide transition"
-                        >
-                            Putra Campuran
-                        </button>
-                        <button
-                            type="button"
-                            @click="categoryFilter = 'putra_junior'"
-                            :class="categoryFilter === 'putra_junior' ? 'bg-amber-600 text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian dark:text-gray-400 dark:hover:text-gray-100'"
-                            class="rounded-lg px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wide transition"
-                        >
-                            Putra Junior
-                        </button>
-                        <button
-                            type="button"
-                            @click="categoryFilter = 'putri'"
-                            :class="categoryFilter === 'putri' ? 'bg-rose-600 text-white shadow-sm' : 'text-gray-600 hover:text-garuda-obsidian dark:text-gray-400 dark:hover:text-gray-100'"
-                            class="rounded-lg px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wide transition"
-                        >
-                            Putri
-                        </button>
-                    </div>
-                    <span class="text-sm font-semibold text-gray-600 dark:text-gray-400">{{ $teams->count() }} pendaftar</span>
+                    <span class="text-sm font-semibold text-gray-600 dark:text-gray-400">{{ $teams->total() }} pendaftar</span>
+                    <a
+                        href="{{ route('admin.teams.export') }}"
+                        class="inline-flex items-center gap-2 rounded-xl bg-garuda-obsidian px-4 py-2.5 font-heading text-xs font-bold uppercase tracking-wider text-garuda-gold transition hover:bg-garuda-pitch hover:text-white dark:bg-garuda-mint dark:text-garuda-obsidian dark:hover:bg-emerald-400"
+                    >
+                        Export CSV (Tim &amp; Roster)
+                    </a>
                 </div>
             </div>
+
+            <form method="GET" action="{{ route('admin.teams.index') }}" class="grid grid-cols-1 gap-3 border-b border-gray-200 bg-gray-50/70 p-4 dark:border-emerald-900/40 dark:bg-[#0e1310]/70 sm:grid-cols-2 lg:grid-cols-5">
+                <div class="lg:col-span-2">
+                    <label for="search" class="sr-only">Cari tim, sekolah, atau pelatih</label>
+                    <input
+                        id="search"
+                        type="text"
+                        name="search"
+                        value="{{ request('search') }}"
+                        placeholder="Cari nama tim, sekolah, atau pelatih..."
+                        class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#141A16] dark:text-gray-100 dark:placeholder:text-gray-500 dark:focus:border-garuda-mint"
+                    >
+                </div>
+                <div>
+                    <label for="filter_kategori" class="sr-only">Filter Kategori</label>
+                    <select
+                        id="filter_kategori"
+                        name="kategori"
+                        class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#141A16] dark:text-gray-100 dark:focus:border-garuda-mint"
+                    >
+                        <option value="">Semua Kategori</option>
+                        @foreach (\App\Models\Team::KATEGORI_LIST as $key => $label)
+                            <option value="{{ $key }}" @selected(request('kategori') === $key)>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                </div>
+                <div>
+                    <label for="filter_status" class="sr-only">Filter Status</label>
+                    <select
+                        id="filter_status"
+                        name="status"
+                        class="w-full rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm text-garuda-obsidian focus:border-garuda-pitch focus:outline-none dark:border-emerald-900/50 dark:bg-[#141A16] dark:text-gray-100 dark:focus:border-garuda-mint"
+                    >
+                        <option value="">Semua Status</option>
+                        <option value="pending" @selected(request('status') === 'pending')>Menunggu</option>
+                        <option value="approved" @selected(request('status') === 'approved')>Disetujui</option>
+                        <option value="rejected" @selected(request('status') === 'rejected')>Ditolak</option>
+                    </select>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button
+                        type="submit"
+                        class="flex-1 rounded-xl bg-garuda-mint px-4 py-2.5 font-heading text-xs font-bold uppercase tracking-wider text-garuda-obsidian transition hover:bg-emerald-400"
+                    >
+                        Filter
+                    </button>
+                    @if (request()->hasAny(['search', 'kategori', 'status']) && (request('search') || request('kategori') || request('status')))
+                        <a
+                            href="{{ route('admin.teams.index') }}"
+                            class="rounded-xl border border-gray-300 bg-white px-3 py-2.5 font-heading text-xs font-bold uppercase text-gray-600 transition hover:bg-gray-100 dark:border-emerald-900/50 dark:bg-[#141A16] dark:text-gray-300 dark:hover:bg-emerald-950/60"
+                        >
+                            Reset
+                        </a>
+                    @endif
+                </div>
+            </form>
 
             <div class="overflow-x-auto">
                 <table class="w-full border-collapse text-left font-sans text-sm">
@@ -97,6 +125,7 @@
                             <th scope="col" class="px-4 py-3">Pendaftar</th>
                             <th scope="col" class="px-4 py-3">Pelatih / Kontak</th>
                             <th scope="col" class="px-4 py-3">Berkas</th>
+                            <th scope="col" class="px-4 py-3">Bukti Bayar</th>
                             <th scope="col" class="px-4 py-3">Status</th>
                             <th scope="col" class="px-4 py-3 text-center">Aksi / Keputusan</th>
                         </tr>
@@ -111,7 +140,6 @@
                                 };
                             @endphp
                             <tr
-                                x-show="categoryFilter === 'all' || categoryFilter === '{{ $team->kategori ?? 'putra' }}'"
                                 class="transition hover:bg-gray-50 dark:hover:bg-emerald-950/30"
                             >
                                 <td class="px-4 py-4">
@@ -150,6 +178,15 @@
                                     @endif
                                 </td>
                                 <td class="px-4 py-4">
+                                    @if ($team->bukti_pembayaran)
+                                        <a href="{{ asset('storage/'.$team->bukti_pembayaran) }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-xs text-garuda-pitch hover:underline dark:text-garuda-mint">
+                                            Lihat Bukti Bayar
+                                        </a>
+                                    @else
+                                        <span class="text-xs text-gray-500 dark:text-gray-400">Tidak ada</span>
+                                    @endif
+                                </td>
+                                <td class="px-4 py-4">
                                     <span class="inline-flex rounded-full border px-3 py-1 font-heading text-xs font-bold uppercase {{ $statusClass }}">
                                         {{ $team->status_verifikasi === 'approved' ? 'Disetujui' : ($team->status_verifikasi === 'rejected' ? 'Ditolak' : 'Menunggu') }}
                                     </span>
@@ -172,6 +209,15 @@
                                                 Tolak
                                             </button>
                                         </form>
+                                        <a
+                                            href="{{ route('admin.teams.printRoster', $team) }}"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="rounded-lg border border-gray-300 bg-white px-3 py-2 font-heading text-xs font-bold uppercase text-garuda-obsidian transition hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-garuda-pitch focus:ring-offset-2 dark:border-emerald-900/50 dark:bg-[#0e1310] dark:text-gray-200 dark:hover:bg-emerald-950/60"
+                                            title="Cetak roster pemain ({{ $team->players_count }} pemain)"
+                                        >
+                                            Cetak Roster
+                                        </a>
                                         <button
                                             type="button"
                                             @click="openDeleteModal('{{ route('admin.teams.destroy', $team) }}', '{{ addslashes($team->nama_tim) }}')"
@@ -191,6 +237,12 @@
                     </tbody>
                 </table>
             </div>
+
+            @if ($teams->hasPages())
+                <div class="border-t border-gray-200 bg-gray-50/50 px-6 py-4 dark:border-emerald-900/40 dark:bg-[#0e1310]/50">
+                    {{ $teams->links() }}
+                </div>
+            @endif
         </section>
 
         <!-- Pop-up Modal Konfirmasi Hapus Tim -->

@@ -61,6 +61,7 @@ class TeamRegistrationQuotaTest extends TestCase
                 'nama_pelatih' => 'Official Sekolah',
                 'no_wa' => '08123456789',
                 'berkas_syarat' => UploadedFile::fake()->create('syarat.pdf', 100, 'application/pdf'),
+                'bukti_pembayaran' => UploadedFile::fake()->create('transfer.pdf', 100, 'application/pdf'),
             ])
             ->assertRedirect(route('dashboard'))
             ->assertSessionHasNoErrors();
@@ -74,7 +75,9 @@ class TeamRegistrationQuotaTest extends TestCase
         $this->assertSame(['SMPN 1 Garut', 'SMPN 1 Garut', 'SMPN 1 Garut'], $teams->pluck('asal_sekolah')->all());
         $this->assertSame(['Official Sekolah', 'Official Sekolah', 'Official Sekolah'], $teams->pluck('nama_pelatih')->all());
         $this->assertSame(1, $teams->pluck('berkas_syarat')->unique()->count());
+        $this->assertSame(1, $teams->pluck('bukti_pembayaran')->unique()->count());
         Storage::disk('public')->assertExists($teams->first()->berkas_syarat);
+        Storage::disk('public')->assertExists($teams->first()->bukti_pembayaran);
 
         $teams[1]->update(['status_verifikasi' => 'approved']);
         $teams[2]->update(['status_verifikasi' => 'rejected']);
@@ -86,7 +89,8 @@ class TeamRegistrationQuotaTest extends TestCase
             ->assertSee('SMPN 1 Garut C')
             ->assertSee('Menunggu Verifikasi')
             ->assertSee('Terkonfirmasi & Terverifikasi')
-            ->assertSee('Ditolak / Perlu Revisi');
+            ->assertSee('Ditolak / Perlu Revisi')
+            ->assertSee('Lihat Bukti Bayar');
     }
 
     public function test_batch_cannot_exceed_the_remaining_school_quota(): void
@@ -113,7 +117,7 @@ class TeamRegistrationQuotaTest extends TestCase
         $this->assertDatabaseMissing('teams', ['user_id' => $user->id]);
     }
 
-    public function test_account_cannot_submit_another_registration_after_its_first_batch(): void
+    public function test_account_can_submit_multiple_registrations_for_different_categories_up_to_school_quota(): void
     {
         $user = User::factory()->create();
         $this->actingAs($user)->post(route('teams.store'), [
@@ -129,16 +133,37 @@ class TeamRegistrationQuotaTest extends TestCase
             ->from(route('dashboard'))
             ->post(route('teams.store'), [
                 'nama_tim' => 'Garut United',
-                'kategori' => 'putra',
+                'kategori' => 'putri',
                 'jumlah_tim' => 1,
-                'asal_sekolah' => 'SMA Garut',
-                'nama_pelatih' => 'Pelatih',
+                'asal_sekolah' => 'Sekolah Lain Yang Harus Diabaikan',
+                'nama_pelatih' => 'Pelatih Putri',
                 'no_wa' => '08123456789',
             ])
             ->assertRedirect(route('dashboard'))
-            ->assertSessionHasErrors('nama_tim');
+            ->assertSessionHasNoErrors();
 
-        $this->assertDatabaseCount('teams', 2);
+        $this->assertDatabaseCount('teams', 3);
+        $this->assertDatabaseHas('teams', [
+            'user_id' => $user->id,
+            'nama_tim' => 'Garut United C',
+            'kategori' => 'putri',
+            'asal_sekolah' => 'SMA Garut',
+        ]);
+
+        $this->actingAs($user)
+            ->from(route('dashboard'))
+            ->post(route('teams.store'), [
+                'nama_tim' => 'Garut United',
+                'kategori' => 'putra_junior',
+                'jumlah_tim' => 3,
+                'asal_sekolah' => 'SMA Garut',
+                'nama_pelatih' => 'Pelatih Junior',
+                'no_wa' => '08123456789',
+            ])
+            ->assertRedirect(route('dashboard'))
+            ->assertSessionHasErrors('jumlah_tim');
+
+        $this->assertDatabaseCount('teams', 3);
     }
 
     public function test_rejected_teams_do_not_use_school_registration_quota(): void

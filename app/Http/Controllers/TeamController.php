@@ -27,7 +27,20 @@ class TeamController extends Controller
             ->oldest()
             ->get();
 
-        return view('peserta.dashboard', compact('teams'));
+        $lockedSchoolName = $teams->first()?->asal_sekolah;
+        $schoolActiveTeamCount = 0;
+
+        if ($lockedSchoolName !== null) {
+            $schoolKey = Str::upper(trim($lockedSchoolName));
+            $schoolActiveTeamCount = Team::query()
+                ->whereRaw('UPPER(TRIM(asal_sekolah)) = ?', [$schoolKey])
+                ->whereIn('status_verifikasi', ['pending', 'approved'])
+                ->count();
+        }
+
+        $remainingQuota = max(0, 5 - $schoolActiveTeamCount);
+
+        return view('peserta.dashboard', compact('teams', 'lockedSchoolName', 'schoolActiveTeamCount', 'remainingQuota'));
     }
 
     // Menyimpan data pendaftaran tim baru
@@ -51,6 +64,7 @@ class TeamController extends Controller
             'no_wa' => 'required|string|max:20',
             'logo_tim' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
             'berkas_syarat' => 'nullable|mimes:pdf,jpeg,png,jpg|max:5120',
+            'bukti_pembayaran' => 'nullable|mimes:pdf,jpeg,png,jpg|max:5120',
         ]);
 
         $storedPaths = [];
@@ -61,13 +75,10 @@ class TeamController extends Controller
                     ->lockForUpdate()
                     ->findOrFail($request->user()->getKey());
 
-                if ($user->teams()->exists()) {
-                    throw ValidationException::withMessages([
-                        'nama_tim' => 'Akun ini sudah mengirim pendaftaran tim.',
-                    ]);
-                }
+                $existingUserTeam = $user->teams()->oldest('id')->first();
+                $effectiveSchoolName = $existingUserTeam?->asal_sekolah ?? $validated['asal_sekolah'];
 
-                $schoolKey = Str::upper($validated['asal_sekolah']);
+                $schoolKey = Str::upper(trim($effectiveSchoolName));
                 $schoolTeams = Team::query()
                     ->whereRaw('UPPER(TRIM(asal_sekolah)) = ?', [$schoolKey])
                     ->whereIn('status_verifikasi', ['pending', 'approved'])
@@ -128,6 +139,15 @@ class TeamController extends Controller
                     $storedPaths[] = $berkasPath;
                 }
 
+                $paymentPath = null;
+                if ($request->hasFile('bukti_pembayaran')) {
+                    $paymentPath = $request->file('bukti_pembayaran')->store('payments', 'public');
+                    if ($paymentPath === false) {
+                        throw new \RuntimeException('Bukti pembayaran gagal disimpan.');
+                    }
+                    $storedPaths[] = $paymentPath;
+                }
+
                 if ($firstTeamName !== null) {
                     $firstTeam->update(['nama_tim' => $firstTeamName]);
                 }
@@ -137,11 +157,12 @@ class TeamController extends Controller
                         'user_id' => $user->id,
                         'nama_tim' => $name,
                         'kategori' => $validated['kategori'],
-                        'asal_sekolah' => $validated['asal_sekolah'],
+                        'asal_sekolah' => $effectiveSchoolName,
                         'nama_pelatih' => $validated['nama_pelatih'],
                         'no_wa' => $validated['no_wa'],
                         'logo_tim' => $logoPath,
                         'berkas_syarat' => $berkasPath,
+                        'bukti_pembayaran' => $paymentPath,
                         'status_verifikasi' => 'pending',
                     ]);
                 }

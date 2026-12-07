@@ -202,6 +202,25 @@
                         </div>
                     </div>
 
+                    <div class="rounded-xl border border-garuda-gold/30 bg-garuda-obsidian/50 p-4">
+                        <p class="font-heading text-xs font-bold uppercase tracking-wider text-garuda-gold">Instruksi Pembayaran</p>
+                        <p class="mt-2 text-sm text-gray-300">Rekening / QRIS panitia: <strong class="text-white">[Isi nama bank, nomor rekening, dan nama penerima resmi di sini]</strong>. Cantumkan nama tim pada berita transfer dan unggah bukti pembayaran untuk membantu verifikasi.</p>
+                        <label for="bukti_pembayaran" class="mb-2 mt-4 block font-heading text-xs uppercase tracking-wider text-gray-300">Bukti Pembayaran / Transfer</label>
+                        <input
+                            id="bukti_pembayaran"
+                            type="file"
+                            name="bukti_pembayaran"
+                            accept=".jpg,.jpeg,.png,.pdf"
+                            aria-invalid="{{ $errors->has('bukti_pembayaran') ? 'true' : 'false' }}"
+                            aria-describedby="bukti_pembayaran-help bukti_pembayaran-error"
+                            class="w-full text-sm text-gray-400 file:mr-4 file:rounded-xl file:border-0 file:bg-garuda-pitch file:px-4 file:py-2.5 file:font-heading file:text-xs file:uppercase file:text-garuda-mint hover:file:bg-emerald-950"
+                        >
+                        <p id="bukti_pembayaran-help" class="mt-1 text-xs text-gray-400">PDF, JPG, atau PNG, maksimal 5 MB.</p>
+                        @error('bukti_pembayaran')
+                            <span id="bukti_pembayaran-error" class="mt-1 block text-xs text-red-400">{{ $message }}</span>
+                        @enderror
+                    </div>
+
                     <div class="pt-4">
                         <button type="submit" class="rounded-xl bg-garuda-mint px-8 py-3.5 font-heading font-bold uppercase tracking-wider text-garuda-obsidian transition hover:bg-emerald-400">
                             Kirim Pendaftaran Tim
@@ -211,10 +230,235 @@
             </section>
         @else
             <section
-                x-data="{ openRosterTeamId: @js((int) old('roster_team_id', session('roster_team_id', 0))) }"
+                x-data="{
+                    openRosterTeamId: @js((int) old('roster_team_id', session('roster_team_id', 0))),
+                    showAddTeamForm: @js($errors->any() && ! old('roster_team_id'))
+                }"
                 @keydown.escape.window="openRosterTeamId = 0"
             >
-                <p class="mb-4 font-heading text-xs font-semibold uppercase tracking-widest text-garuda-pitch dark:text-garuda-mint">Status Pendaftaran Sekolah</p>
+                <div class="mb-6 flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-emerald-900/40 dark:bg-[#141A16] sm:flex-row sm:items-center sm:justify-between">
+                    <div>
+                        <p class="font-heading text-xs font-semibold uppercase tracking-widest text-garuda-pitch dark:text-garuda-mint">Status Pendaftaran Sekolah</p>
+                        <div class="mt-1 flex flex-wrap items-center gap-3">
+                            <span class="font-display text-2xl uppercase tracking-wide text-garuda-obsidian dark:text-gray-100">
+                                Kuota Sekolah Terpakai: <span class="text-garuda-pitch dark:text-garuda-gold">{{ $schoolActiveTeamCount }} / 5 Tim</span>
+                            </span>
+                            @if ($remainingQuota > 0)
+                                <span class="inline-flex items-center rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 font-heading text-[11px] font-bold uppercase text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                    Sisa {{ $remainingQuota }} Kuota
+                                </span>
+                            @else
+                                <span class="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-3 py-1 font-heading text-[11px] font-bold uppercase text-amber-800 dark:border-amber-500/40 dark:bg-amber-950/60 dark:text-amber-300">
+                                    Kuota Penuh
+                                </span>
+                            @endif
+                        </div>
+                        <p class="mt-1 font-sans text-xs text-gray-500 dark:text-gray-400">
+                            Sekolah terdaftar: <strong class="text-garuda-obsidian dark:text-gray-200">{{ $lockedSchoolName }}</strong>
+                        </p>
+                    </div>
+
+                    @if ($remainingQuota > 0)
+                        <button
+                            type="button"
+                            @click="showAddTeamForm = !showAddTeamForm"
+                            class="inline-flex items-center justify-center gap-2 rounded-xl bg-garuda-mint px-5 py-3 font-heading text-xs font-bold uppercase tracking-wider text-garuda-obsidian transition hover:bg-emerald-400 focus:outline-none focus:ring-2 focus:ring-garuda-mint focus:ring-offset-2 dark:focus:ring-offset-[#141A16]"
+                        >
+                            <span x-text="showAddTeamForm ? 'Tutup Form Pendaftaran' : '+ Tambah Pendaftaran Tim Kategori Lain'"></span>
+                        </button>
+                    @endif
+                </div>
+
+                @if ($remainingQuota > 0)
+                    <div
+                        x-show="showAddTeamForm"
+                        x-transition
+                        class="mb-8 max-w-3xl rounded-2xl border border-[#315635] bg-garuda-pitch p-6 shadow-sm sm:p-8"
+                        style="display: none;"
+                    >
+                        <h2 class="mb-2 font-heading text-xl font-bold uppercase tracking-wide text-garuda-white">
+                            Tambah Pendaftaran Tim Kategori Lain
+                        </h2>
+                        <p class="mb-6 font-sans text-sm text-gray-300">
+                            Daftarkan tim tambahan untuk kategori berbeda atau kategori yang sama. Sisa kuota sekolah:
+                            <strong class="text-garuda-gold">{{ $remainingQuota }} tim</strong>.
+                        </p>
+
+                        @if ($errors->any() && ! old('roster_team_id'))
+                            <div class="mb-6 rounded-xl border border-red-400/40 bg-red-950/60 p-4 text-sm text-red-200" role="alert">
+                                <ul class="list-inside list-disc">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
+                        <form action="{{ route('teams.store') }}" method="POST" enctype="multipart/form-data" class="space-y-6">
+                            @csrf
+
+                            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                                <div>
+                                    <label for="add_nama_tim" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-300">Nama Dasar Tim / Sekolah</label>
+                                    <input
+                                        id="add_nama_tim"
+                                        type="text"
+                                        name="nama_tim"
+                                        value="{{ old('nama_tim') }}"
+                                        maxlength="255"
+                                        required
+                                        class="mt-1 w-full rounded-xl border border-gray-700 bg-garuda-obsidian px-4 py-3 text-garuda-white transition focus:border-garuda-mint focus:outline-none focus:ring-garuda-mint"
+                                    >
+                                    @error('nama_tim')
+                                        <span class="mt-1 block text-xs text-red-400">{{ $message }}</span>
+                                    @enderror
+                                </div>
+
+                                <div>
+                                    <label for="add_jumlah_tim" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-300">Jumlah Tim yang Dikirim</label>
+                                    <select
+                                        id="add_jumlah_tim"
+                                        name="jumlah_tim"
+                                        required
+                                        class="mt-1 w-full rounded-xl border border-gray-700 bg-garuda-obsidian px-4 py-3 text-garuda-white transition focus:border-garuda-mint focus:outline-none focus:ring-garuda-mint"
+                                    >
+                                        @foreach (range(1, $remainingQuota) as $jumlah)
+                                            <option value="{{ $jumlah }}" @selected(old('jumlah_tim', 1) == $jumlah)>{{ $jumlah }} tim</option>
+                                        @endforeach
+                                    </select>
+                                    <span class="mt-1 block text-xs text-gray-400">Sistem akan melanjutkan label abjad otomatis (A–E).</span>
+                                    @error('jumlah_tim')
+                                        <span class="mt-1 block text-xs text-red-400">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                                <div>
+                                    <label for="add_asal_sekolah" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-300">Asal Sekolah (Terkunci)</label>
+                                    <input
+                                        id="add_asal_sekolah"
+                                        type="text"
+                                        name="asal_sekolah"
+                                        value="{{ $lockedSchoolName }}"
+                                        maxlength="255"
+                                        readonly
+                                        required
+                                        class="mt-1 w-full cursor-not-allowed rounded-xl border border-gray-700 bg-garuda-obsidian/60 px-4 py-3 text-gray-300 focus:outline-none"
+                                    >
+                                    <span class="mt-1 block text-xs text-gray-400">Otomatis dikunci sesuai sekolah pada pendaftaran pertama akun ini.</span>
+                                </div>
+                                <div>
+                                    <label for="add_nama_pelatih" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-300">Nama Pelatih / Official Penanggung Jawab</label>
+                                    <input
+                                        id="add_nama_pelatih"
+                                        type="text"
+                                        name="nama_pelatih"
+                                        value="{{ old('nama_pelatih', $teams->first()?->nama_pelatih) }}"
+                                        maxlength="255"
+                                        required
+                                        class="mt-1 w-full rounded-xl border border-gray-700 bg-garuda-obsidian px-4 py-3 text-garuda-white transition focus:border-garuda-mint focus:outline-none focus:ring-garuda-mint"
+                                    >
+                                    @error('nama_pelatih')
+                                        <span class="mt-1 block text-xs text-red-400">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                                <div>
+                                    <label for="add_kategori" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-300">Kategori Tim</label>
+                                    <select
+                                        id="add_kategori"
+                                        name="kategori"
+                                        required
+                                        class="mt-1 w-full rounded-xl border border-gray-700 bg-garuda-obsidian px-4 py-3 text-garuda-white transition focus:border-garuda-mint focus:outline-none focus:ring-garuda-mint"
+                                    >
+                                        <option value="" disabled @selected(old('kategori') === null)>Pilih Kategori</option>
+                                        <option value="putra" @selected(old('kategori') === 'putra')>Putra Campuran</option>
+                                        <option value="putra_junior" @selected(old('kategori') === 'putra_junior')>Putra Junior (Kelas 7)</option>
+                                        <option value="putri" @selected(old('kategori') === 'putri')>Putri</option>
+                                    </select>
+                                    @error('kategori')
+                                        <span class="mt-1 block text-xs text-red-400">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                                <div>
+                                    <label for="add_no_wa" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-300">No. WhatsApp Penanggung Jawab</label>
+                                    <input
+                                        id="add_no_wa"
+                                        type="tel"
+                                        name="no_wa"
+                                        value="{{ old('no_wa', $teams->first()?->no_wa) }}"
+                                        maxlength="20"
+                                        placeholder="08xxxxxxxxxx"
+                                        required
+                                        class="mt-1 w-full rounded-xl border border-gray-700 bg-garuda-obsidian px-4 py-3 text-garuda-white transition focus:border-garuda-mint focus:outline-none focus:ring-garuda-mint"
+                                    >
+                                    @error('no_wa')
+                                        <span class="mt-1 block text-xs text-red-400">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                                <div>
+                                    <label for="add_logo_tim" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-300">Logo Sekolah / Tim (PNG/JPG)</label>
+                                    <input
+                                        id="add_logo_tim"
+                                        type="file"
+                                        name="logo_tim"
+                                        accept=".jpg,.jpeg,.png"
+                                        class="w-full text-sm text-gray-400 file:mr-4 file:rounded-xl file:border-0 file:bg-garuda-pitch file:px-4 file:py-2.5 file:font-heading file:text-xs file:uppercase file:text-garuda-mint hover:file:bg-emerald-950"
+                                    >
+                                    <p class="mt-1 text-xs text-gray-500">Opsional. JPG atau PNG, maksimal 2 MB.</p>
+                                    @error('logo_tim')
+                                        <span class="mt-1 block text-xs text-red-400">{{ $message }}</span>
+                                    @enderror
+                                </div>
+
+                                <div>
+                                    <label for="add_berkas_syarat" class="mb-2 block font-heading text-xs uppercase tracking-wider text-gray-300">Berkas Persyaratan Sekolah</label>
+                                    <input
+                                        id="add_berkas_syarat"
+                                        type="file"
+                                        name="berkas_syarat"
+                                        accept=".pdf,.jpg,.jpeg,.png"
+                                        class="w-full text-sm text-gray-400 file:mr-4 file:rounded-xl file:border-0 file:bg-garuda-pitch file:px-4 file:py-2.5 file:font-heading file:text-xs file:uppercase file:text-garuda-mint hover:file:bg-emerald-950"
+                                    >
+                                    <p class="mt-1 text-xs text-gray-500">Opsional. PDF, JPG, atau PNG, maksimal 5 MB.</p>
+                                    @error('berkas_syarat')
+                                        <span class="mt-1 block text-xs text-red-400">{{ $message }}</span>
+                                    @enderror
+                                </div>
+                            </div>
+
+                            <div class="rounded-xl border border-garuda-gold/30 bg-garuda-obsidian/50 p-4">
+                                <p class="font-heading text-xs font-bold uppercase tracking-wider text-garuda-gold">Instruksi Pembayaran</p>
+                                <p class="mt-2 text-sm text-gray-300">Rekening / QRIS panitia: <strong class="text-white">[Isi nama bank, nomor rekening, dan nama penerima resmi di sini]</strong>. Cantumkan nama tim pada berita transfer dan unggah bukti pembayaran untuk membantu verifikasi.</p>
+                                <label for="add_bukti_pembayaran" class="mb-2 mt-4 block font-heading text-xs uppercase tracking-wider text-gray-300">Bukti Pembayaran / Transfer</label>
+                                <input
+                                    id="add_bukti_pembayaran"
+                                    type="file"
+                                    name="bukti_pembayaran"
+                                    accept=".jpg,.jpeg,.png,.pdf"
+                                    class="w-full text-sm text-gray-400 file:mr-4 file:rounded-xl file:border-0 file:bg-garuda-pitch file:px-4 file:py-2.5 file:font-heading file:text-xs file:uppercase file:text-garuda-mint hover:file:bg-emerald-950"
+                                >
+                                <p class="mt-1 text-xs text-gray-400">PDF, JPG, atau PNG, maksimal 5 MB.</p>
+                                @error('bukti_pembayaran')
+                                    <span class="mt-1 block text-xs text-red-400">{{ $message }}</span>
+                                @enderror
+                            </div>
+
+                            <div class="pt-2">
+                                <button type="submit" class="rounded-xl bg-garuda-mint px-8 py-3.5 font-heading font-bold uppercase tracking-wider text-garuda-obsidian transition hover:bg-emerald-400">
+                                    Kirim Pendaftaran Tambahan
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                @endif
+
                 <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
                     @foreach ($teams as $team)
                         @php
@@ -263,6 +507,16 @@
                                                 <a href="{{ asset('storage/'.$team->berkas_syarat) }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-garuda-pitch hover:underline dark:text-garuda-mint">Lihat berkas</a>
                                             @else
                                                 <span class="text-gray-500 dark:text-gray-400">Belum ada berkas</span>
+                                            @endif
+                                        </dd>
+                                    </div>
+                                    <div>
+                                        <dt class="font-heading text-xs uppercase text-gray-500 dark:text-gray-400">Bukti Pembayaran</dt>
+                                        <dd class="mt-1">
+                                            @if ($team->bukti_pembayaran)
+                                                <a href="{{ asset('storage/'.$team->bukti_pembayaran) }}" target="_blank" rel="noopener noreferrer" class="font-semibold text-garuda-pitch hover:underline dark:text-garuda-mint">Lihat Bukti Bayar</a>
+                                            @else
+                                                <span class="text-gray-500 dark:text-gray-400">Belum diunggah</span>
                                             @endif
                                         </dd>
                                     </div>

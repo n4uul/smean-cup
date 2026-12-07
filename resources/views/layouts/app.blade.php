@@ -50,6 +50,7 @@
                 <div class="hidden items-center gap-6 font-heading text-xs font-semibold uppercase tracking-wide md:flex">
                     <a href="{{ route('home') }}" class="transition hover:text-garuda-pitch dark:hover:text-garuda-mint">Beranda</a>
                     <a href="{{ route('public.schedule') }}" class="transition hover:text-garuda-pitch dark:hover:text-garuda-mint">Jadwal &amp; Live Score</a>
+                    <a href="{{ route('public.rules') }}" class="transition hover:text-garuda-pitch dark:hover:text-garuda-mint">Regulasi</a>
 
                     @guest
                         <div class="flex items-center gap-3 border-l border-gray-200 pl-5 dark:border-emerald-900/50">
@@ -129,6 +130,7 @@
             <div class="flex flex-col gap-2 font-heading text-xs font-semibold uppercase tracking-wide">
                 <a href="{{ route('home') }}" class="rounded-md px-3 py-2 hover:bg-gray-50 dark:hover:bg-emerald-950/50">Beranda</a>
                 <a href="{{ route('public.schedule') }}" class="rounded-md px-3 py-2 hover:bg-gray-50 dark:hover:bg-emerald-950/50">Jadwal &amp; Live Score</a>
+                <a href="{{ route('public.rules') }}" class="rounded-md px-3 py-2 hover:bg-gray-50 dark:hover:bg-emerald-950/50">Regulasi</a>
                 @guest
                     <a href="{{ route('login') }}" class="rounded-md px-3 py-2 hover:bg-gray-50 dark:hover:bg-emerald-950/50">Masuk</a>
                     <a href="{{ route('register') }}" class="rounded-md bg-garuda-mint px-3 py-2 text-center text-garuda-obsidian">Daftar Tim</a>

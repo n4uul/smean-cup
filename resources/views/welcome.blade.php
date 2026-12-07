@@ -4,7 +4,7 @@
 
 @section('content')
     <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
-        <section class="hero-mesh-background relative isolate overflow-hidden rounded-[2.5rem] border border-emerald-400/25 shadow-2xl shadow-emerald-950/60">
+        <section class="hero-mesh-background relative isolate overflow-hidden rounded-[2.5rem] border border-white/15 shadow-xl shadow-black/25">
             <!-- Decorative geometric background pattern (ITB-style soft motifs) -->
             <div class="pointer-events-none absolute inset-0 z-0 opacity-15" aria-hidden="true">
                 <svg class="h-full w-full" viewBox="0 0 1200 600" fill="none" preserveAspectRatio="none">
@@ -44,11 +44,11 @@
             </div>
 
             <!-- Hero Main Grid -->
-            <div class="relative z-10 grid grid-cols-1 items-end gap-6 px-6 pt-10 pb-8 sm:px-10 sm:pt-14 sm:pb-[190px] md:pb-[210px] lg:min-h-[540px] lg:grid-cols-12 lg:px-14 lg:pt-14 lg:pb-0">
+            <div class="relative z-10 grid grid-cols-1 items-end gap-6 px-6 pt-10 pb-0 sm:px-10 sm:pt-12 md:min-h-[460px] md:grid-cols-12 md:px-10 md:pt-12 md:pb-0 lg:min-h-[540px] lg:px-14 lg:pt-14 lg:pb-0">
                 <!-- Left Column: Copywriting & Actions -->
-                <div class="relative z-10 space-y-6 pb-4 text-center lg:col-span-7 lg:pb-14 lg:text-left">
+                <div class="relative z-10 space-y-6 pb-4 text-center md:col-span-7 md:pb-12 md:text-left lg:pb-14">
                     <!-- Top Pill Badge (ITB-style Date & Category) -->
-                    <div class="inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-white/10 px-4 py-2 backdrop-blur-md">
+                    <div class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/25 px-4 py-2">
                         <svg class="h-4 w-4 text-[#FACC15]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false">
                             <rect x="3" y="5" width="18" height="16" rx="2" />
                             <path d="M16 3v4M8 3v4M3 10h18" />
@@ -61,7 +61,7 @@
                     <!-- Main Bold Headline -->
                     <h1 class="font-display text-5xl uppercase leading-[0.92] tracking-wide text-white sm:text-6xl md:text-7xl">
                         Buktikan Nyali,<br>
-                        <span class="text-[#FACC15] drop-shadow-[0_0_24px_rgba(250,204,21,0.35)]">Rebut Tahta Juara!</span>
+                        <span class="text-[#FACC15]">Rebut Tahta Juara!</span>
                     </h1>
 
                     <!-- Subtitle / Context -->
@@ -80,7 +80,7 @@
                         @guest
                             <a
                                 href="{{ route('register') }}"
-                                class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FACC15] px-8 py-3.5 font-heading text-xs font-extrabold uppercase tracking-wider text-[#061b0d] shadow-lg shadow-[#EAB308]/30 transition-all hover:bg-yellow-300 hover:shadow-xl hover:shadow-[#FACC15]/40 sm:w-auto"
+                                class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FACC15] px-8 py-3.5 font-heading text-xs font-extrabold uppercase tracking-wider text-[#061b0d] shadow-md shadow-black/20 transition-all hover:bg-yellow-300 hover:shadow-lg sm:w-auto"
                             >
                                 <span>Daftar Tim Sekarang</span>
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
@@ -90,7 +90,7 @@
                         @else
                             <a
                                 href="{{ route('dashboard') }}"
-                                class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FACC15] px-8 py-3.5 font-heading text-xs font-extrabold uppercase tracking-wider text-[#061b0d] shadow-lg shadow-[#EAB308]/30 transition-all hover:bg-yellow-300 hover:shadow-xl hover:shadow-[#FACC15]/40 sm:w-auto"
+                                class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FACC15] px-8 py-3.5 font-heading text-xs font-extrabold uppercase tracking-wider text-[#061b0d] shadow-md shadow-black/20 transition-all hover:bg-yellow-300 hover:shadow-lg sm:w-auto"
                             >
                                 <span>Dashboard Tim</span>
                                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
@@ -101,7 +101,7 @@
 
                         <a
                             href="{{ route('public.schedule') }}"
-                            class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/50 bg-white/10 px-8 py-3.5 font-heading text-xs font-bold uppercase tracking-wider text-white backdrop-blur-sm transition-all hover:bg-white hover:text-[#061b0d] sm:w-auto"
+                            class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/45 bg-black/20 px-8 py-3.5 font-heading text-xs font-bold uppercase tracking-wider text-white transition-all hover:bg-white hover:text-[#061b0d] sm:w-auto"
                         >
                             <span>Jadwal &amp; Live Score</span>
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
@@ -110,10 +110,10 @@
                         </a>
                     </div>
 
-                    <!-- Quick Metrics Counter (Subtle Glassmorphic Bar) -->
-                    <div class="mx-auto grid max-w-lg grid-cols-3 gap-4 border-t border-emerald-300/20 pt-6 text-center [text-shadow:0_2px_10px_rgba(0,0,0,0.55)] sm:text-left lg:mx-0 lg:[text-shadow:none]">
+                    <!-- Quick Metrics Counter (Subtle Matte Bar) -->
+                    <div class="mx-auto grid max-w-lg grid-cols-3 gap-4 border-t border-white/15 pt-6 text-center [text-shadow:0_2px_10px_rgba(0,0,0,0.55)] md:mx-0 md:text-left md:[text-shadow:none]">
                         <div>
-                            <span class="block font-display text-3xl text-[#FACC15] drop-shadow-[0_0_16px_rgba(250,204,21,0.28)]">{{ $teams->count() }}</span>
+                            <span class="block font-display text-3xl text-[#FACC15]">{{ $teams->count() }}</span>
                             <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-100/80">Tim Terdaftar</span>
                         </div>
                         <div>
@@ -128,17 +128,178 @@
                 </div>
 
                 <!-- Right Column: Mascot Gatam (Crop & bleed baseline anchor, ITB Open House style) -->
-                <div class="pointer-events-none absolute -bottom-12 -right-4 z-0 flex items-end justify-end sm:-bottom-16 sm:-right-4 md:-bottom-20 md:-right-4 lg:-bottom-28 lg:-right-16 xl:-bottom-36 xl:-right-10">
+                <div class="pointer-events-none relative z-0 mt-2 -mb-10 flex items-end justify-center md:absolute md:mt-0 md:mb-0 md:-bottom-20 md:-right-8 md:justify-end lg:-bottom-28 lg:-right-16 xl:-bottom-36 xl:-right-10">
                     <img
                         src="{{ asset('images/mascot-gatam.png') }}"
                         alt="Maskot Resmi Gatam SMEAN Cup SMKN 1 Garut"
-                        class="relative z-10 h-[210px] w-auto max-w-none object-contain object-bottom drop-shadow-[0_20px_25px_rgba(0,0,0,0.35)] sm:h-[280px] md:h-[320px] lg:h-[520px] xl:h-[600px]"
+                        class="relative z-10 h-[230px] w-auto max-w-none object-contain object-bottom drop-shadow-[0_20px_25px_rgba(0,0,0,0.35)] sm:h-[260px] md:h-[400px] lg:h-[520px] xl:h-[600px]"
                     >
                 </div>
             </div>
         </section>
 
-        <div class="mt-10 space-y-8">
+        <!-- Countdown Kick-Off Section -->
+        <section
+            aria-label="Hitung Mundur Kick-Off SMEAN Cup"
+            x-data="{
+                target: new Date('2027-03-25T08:00:00+07:00').getTime(),
+                days: '00',
+                hours: '00',
+                minutes: '00',
+                seconds: '00',
+                live: false,
+                timer: null,
+                init() {
+                    this.update(false);
+                    if (!this.live) {
+                        this.scheduleNextTick();
+                    }
+                },
+                destroy() {
+                    if (this.timer) {
+                        clearTimeout(this.timer);
+                        this.timer = null;
+                    }
+                },
+                scheduleNextTick() {
+                    const delay = 1000 - (Date.now() % 1000) + 15;
+                    this.timer = setTimeout(() => {
+                        this.update(true);
+                        if (!this.live) {
+                            this.scheduleNextTick();
+                        }
+                    }, delay);
+                },
+                animateTick() {
+                    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                        return;
+                    }
+                    this.$refs.secNum?.animate(
+                        [
+                            { opacity: 0.35, transform: 'translateY(12px) rotateX(-55deg) scale(0.92)' },
+                            { opacity: 1, transform: 'translateY(0) rotateX(0deg) scale(1)' },
+                        ],
+                        { duration: 280, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+                    );
+                    this.$refs.secCard?.animate(
+                        [
+                            { borderColor: 'rgba(250, 204, 21, 0.65)', transform: 'scale(1.025)' },
+                            { borderColor: 'rgba(52, 211, 153, 0.28)', transform: 'scale(1)' },
+                        ],
+                        { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+                    );
+                    this.$refs.secBar?.animate(
+                        [
+                            { transform: 'scaleX(0)' },
+                            { transform: 'scaleX(1)' },
+                        ],
+                        { duration: 980, easing: 'linear' }
+                    );
+                    this.$refs.secDot?.animate(
+                        [
+                            { opacity: 1, transform: 'scale(1.35)' },
+                            { opacity: 0.35, transform: 'scale(0.8)' },
+                            { opacity: 1, transform: 'scale(1)' },
+                        ],
+                        { duration: 420, easing: 'ease-out' }
+                    );
+                },
+                update(animate = true) {
+                    const diff = this.target - Date.now();
+                    if (diff <= 0) {
+                        this.live = true;
+                        this.days = '00';
+                        this.hours = '00';
+                        this.minutes = '00';
+                        this.seconds = '00';
+                        if (this.timer) {
+                            clearTimeout(this.timer);
+                            this.timer = null;
+                        }
+                        return;
+                    }
+                    const nextSeconds = String(Math.floor((diff / 1000) % 60)).padStart(2, '0');
+                    const changed = nextSeconds !== this.seconds;
+                    this.days = String(Math.floor(diff / 86400000)).padStart(2, '0');
+                    this.hours = String(Math.floor((diff / 3600000) % 24)).padStart(2, '0');
+                    this.minutes = String(Math.floor((diff / 60000) % 60)).padStart(2, '0');
+                    this.seconds = nextSeconds;
+                    if (animate && changed) {
+                        this.animateTick();
+                    }
+                }
+            }"
+            class="countdown-bg relative mt-8 overflow-hidden rounded-[2rem] border border-emerald-500/25 shadow-xl shadow-black/15 dark:border-emerald-400/20 dark:shadow-black/45"
+        >
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/75 via-black/55 to-black/40" aria-hidden="true"></div>
+
+            <div class="relative z-10 flex flex-col gap-6 px-6 py-7 sm:px-10 sm:py-8 lg:flex-row lg:items-center lg:justify-between">
+                <div class="space-y-2 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 rounded-full border border-emerald-400/25 bg-black/35 px-3.5 py-1.5">
+                        <span class="tick-dot inline-block h-2 w-2 rounded-full bg-[#2ECC71]" aria-hidden="true"></span>
+                        <span class="font-heading text-[11px] font-bold uppercase tracking-wider text-[#FACC15]">
+                            ROAD TO KICK-OFF · 25 MARET 2027 · DOME GARUDA HITAM
+                        </span>
+                    </div>
+                    <h2 class="font-display text-3xl uppercase tracking-wide text-white sm:text-4xl">
+                        Hitung Mundur Kick-Off
+                    </h2>
+                    <p class="text-xs text-emerald-100/80 sm:text-sm">
+                        08:00 WIB — Pembukaan Resmi Turnamen Futsal SMEAN Cup
+                    </p>
+                </div>
+
+                <div x-show="!live" class="grid grid-cols-4 gap-2.5 sm:gap-4">
+                    <div class="flex flex-col items-center justify-center rounded-2xl border border-white/15 bg-black/45 px-3 py-3.5 backdrop-blur-sm sm:min-w-[88px] sm:px-5 sm:py-4">
+                        <span x-text="days" class="font-display text-3xl leading-none tabular-nums text-white sm:text-5xl">00</span>
+                        <span class="mt-1.5 font-heading text-[10px] font-bold uppercase tracking-widest text-emerald-200/80 sm:text-[11px]">HARI</span>
+                    </div>
+
+                    <div class="flex flex-col items-center justify-center rounded-2xl border border-white/15 bg-black/45 px-3 py-3.5 backdrop-blur-sm sm:min-w-[88px] sm:px-5 sm:py-4">
+                        <span x-text="hours" class="font-display text-3xl leading-none tabular-nums text-white sm:text-5xl">00</span>
+                        <span class="mt-1.5 font-heading text-[10px] font-bold uppercase tracking-widest text-emerald-200/80 sm:text-[11px]">JAM</span>
+                    </div>
+
+                    <div class="flex flex-col items-center justify-center rounded-2xl border border-white/15 bg-black/45 px-3 py-3.5 backdrop-blur-sm sm:min-w-[88px] sm:px-5 sm:py-4">
+                        <span x-text="minutes" class="font-display text-3xl leading-none tabular-nums text-white sm:text-5xl">00</span>
+                        <span class="mt-1.5 font-heading text-[10px] font-bold uppercase tracking-widest text-emerald-200/80 sm:text-[11px]">MENIT</span>
+                    </div>
+
+                    <div
+                        x-ref="secCard"
+                        class="relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-emerald-400/30 bg-black/50 px-3 py-3.5 backdrop-blur-sm [perspective:500px] sm:min-w-[88px] sm:px-5 sm:py-4"
+                    >
+                        <span
+                            x-ref="secNum"
+                            x-text="seconds"
+                            class="inline-block font-display text-3xl leading-none tabular-nums text-[#FACC15] sm:text-5xl"
+                        >00</span>
+                        <span class="mt-1.5 inline-flex items-center gap-1.5 font-heading text-[10px] font-bold uppercase tracking-widest text-[#FACC15]/90 sm:text-[11px]">
+                            <span x-ref="secDot" class="inline-block h-1.5 w-1.5 rounded-full bg-[#FACC15]" aria-hidden="true"></span>
+                            DETIK
+                        </span>
+                        <span
+                            x-ref="secBar"
+                            class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] w-full origin-left bg-gradient-to-r from-[#2ECC71] to-[#FACC15]"
+                            aria-hidden="true"
+                        ></span>
+                    </div>
+                </div>
+
+                <div
+                    x-show="live"
+                    x-cloak
+                    class="inline-flex items-center justify-center gap-3 rounded-2xl border border-[#FACC15]/40 bg-black/50 px-6 py-4 backdrop-blur-sm"
+                >
+                    <span class="tick-dot inline-block h-2.5 w-2.5 rounded-full bg-[#2ECC71]" aria-hidden="true"></span>
+                    <span class="font-display text-2xl uppercase tracking-wider text-[#FACC15] sm:text-3xl">
+                        TURNAMEN SEDANG BERLANGSUNG!
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <div class="mt-8 space-y-8">
             @php
                 $matchCategoryCounts = [
                     'putra' => $matches->filter(fn ($m) => ($m->homeTeam?->kategori ?? 'putra') === 'putra')->count(),
@@ -203,6 +364,12 @@
                         </div>
                         <a href="{{ route('public.schedule') }}" class="font-heading text-xs font-bold uppercase tracking-wide text-garuda-pitch hover:underline dark:text-garuda-mint">
                             Semua pertandingan
+                        </a>
+                        <a href="{{ route('public.schedule', ['tab' => 'standings']) }}" class="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 font-heading text-[11px] font-bold uppercase tracking-wide text-garuda-obsidian transition hover:border-garuda-pitch hover:text-garuda-pitch dark:border-emerald-900/40 dark:bg-[#0e1310] dark:text-gray-200 dark:hover:border-garuda-mint dark:hover:text-garuda-mint">
+                            Klasemen Grup
+                        </a>
+                        <a href="{{ route('public.schedule', ['tab' => 'bracket']) }}" class="rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 font-heading text-[11px] font-bold uppercase tracking-wide text-garuda-obsidian transition hover:border-garuda-pitch hover:text-garuda-pitch dark:border-emerald-900/40 dark:bg-[#0e1310] dark:text-gray-200 dark:hover:border-garuda-mint dark:hover:text-garuda-mint">
+                            Bagan Gugur
                         </a>
                     </div>
                 </div>
